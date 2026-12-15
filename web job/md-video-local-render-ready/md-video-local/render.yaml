@@ -2,6 +2,7 @@ services:
   - type: web
     name: md-video-local
     runtime: docker
+    rootDir: web job/md-video-local-render-ready/md-video-local
     plan: 0.5c-512mb
     healthCheckPath: /healthz
     autoDeploy: true
