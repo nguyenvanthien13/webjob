@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: md-video-local
+    runtime: docker
+    plan: 0.5c-512mb
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        sync: false
+    disk:
+      name: md-video-data
+      mountPath: /app/data
+      sizeGB: 1

@@ -1,0 +1,15 @@
+# Phụ thuộc
+node_modules/
+
+# Dữ liệu chạy thật (đơn hàng, tài khoản, phiên đăng nhập, ảnh/video khách tải lên) - KHÔNG đưa lên GitHub
+data/
+
+# Biến môi trường (mật khẩu, khóa)
+.env
+.env.*
+!.env.example
+
+# Khác
+*.log
+.DS_Store
+Thumbs.db
