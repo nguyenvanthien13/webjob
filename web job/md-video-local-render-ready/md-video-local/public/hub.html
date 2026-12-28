@@ -1,56 +1,90 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trung tâm làm việc · MD Video</title>
-<style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#06090c;color:#eef3ea;font:15px/1.5 system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:16px}a{color:#a3e635}nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button,input,select,textarea{font:inherit;color:inherit;background:#131c24;border:1px solid #2a3640;border-radius:8px;padding:8px 12px;min-height:42px;max-width:100%}
-button{cursor:pointer}button.on,button.p{background:#a3e635;color:#06090c}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0}
-.card{background:#0d141a;border:1px solid #222d35;border-radius:12px;padding:14px;min-width:0;overflow-wrap:anywhere}
-.bar{height:8px;background:#222d35;border-radius:9px;margin:6px 0}.bar i{display:block;height:100%;background:#a3e635;border-radius:9px}
-.m{color:#8d9a94;font-size:13px}.late{color:#ff8a80}table{width:100%;border-collapse:collapse}td,th{padding:6px;text-align:left;border-bottom:1px solid #222d35}.x{overflow-x:auto}
-@media(max-width:600px){.row>input,.row>select,.row>textarea{flex:1 1 100%}}
-</style></head><body><main><div class="row"><h2>Trung tâm làm việc</h2><a href="/">Trang chủ</a></div><nav id="nav"></nav><p id="msg" role="status"></p><div id="app"></div></main>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Trung tâm làm việc · Hoaky STUDIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/md-ui.css">
+<script>try{var t=localStorage.getItem("md-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="/brand.js"></script></head><body class="hubx">
+<div class="toasts" id="ts" aria-live="polite"></div>
+<div class="app">
+<aside class="sb" id="sb"><div class="lg"><img src="/assets/logo.webp" alt="Hoaky STUDIO" data-logo><span data-site-name="upper">HOAKY STUDIO</span></div>
+<nav id="nv">
+<a href="/#home"><svg class="ic"><use href="/icons.svg#i-home"/></svg> Trang chủ</a>
+<a href="/#du-an"><svg class="ic"><use href="/icons.svg#i-folder"/></svg> Dự án</a>
+<a href="/#goi-dich-vu"><svg class="ic"><use href="/icons.svg#i-box"/></svg> Gói dịch vụ</a>
+<a href="/#cong-cu"><svg class="ic"><use href="/icons.svg#i-sparkles"/></svg> Công cụ sáng tạo</a>
+<a href="/#thu-vien"><svg class="ic"><use href="/icons.svg#i-image"/></svg> Thư viện</a>
+<div class="grp">Trung tâm làm việc</div>
+<div id="tabs"></div>
+<div class="grp">Khác</div>
+<a href="/order.html"><svg class="ic"><use href="/icons.svg#i-cart"/></svg> Đặt dịch vụ mới</a>
+<a href="/admin.html" id="adl" hidden><svg class="ic"><use href="/icons.svg#i-monitor"/></svg> Trang quản trị</a>
+</nav>
+<div class="up"><svg class="ic big"><use href="/icons.svg#i-headset"/></svg><b>Cần hỗ trợ?</b>Gửi yêu cầu ở mục Hỗ trợ, đội ngũ Hoaky sẽ phản hồi sớm.<br><br><button class="btn sm" data-t="support" type="button">Mở hỗ trợ →</button></div>
+<small style="text-align:center"><a href="/landing.html">Trang giới thiệu</a> · © 2026 Hoaky STUDIO</small></aside>
+<div class="mn">
+<div class="tb"><button class="ib bm" id="bm" type="button" aria-label="Menu"><svg class="ic"><use href="/icons.svg#i-menu"/></svg></button>
+<div class="pgt" style="margin:0;flex:1"><div><h1 id="ph">Trung tâm làm việc</h1><p class="mu" id="pd">Theo dõi đơn hàng, tiến độ, trao đổi và hỗ trợ.</p></div></div>
+<div class="us"><button class="ib" id="th" type="button" aria-label="Chế độ tối"><svg class="ic"><use href="/icons.svg#i-moon"/></svg></button><a id="me" href="/"><span class="av"><svg class="ic"><use href="/icons.svg#i-user"/></svg></span><span id="mn">Đăng nhập</span></a></div></div>
+<div id="app"><div class="cd emp"><svg class="ic"><use href="/icons.svg#i-clock"/></svg><b>Đang tải dữ liệu…</b></div></div>
+</div></div>
 <script>
 const $=s=>document.querySelector(s),E=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),$$=n=>(n||0).toLocaleString("vi-VN")+"đ";
+const ic=(n,c)=>`<svg class="ic${c?" "+c:""}"><use href="/icons.svg#i-${n}"/></svg>`;
 const SN={new:"Tiếp nhận",consulting:"Tư vấn",doing:"Đang dựng",revising:"Chỉnh sửa",done:"Hoàn thành"},today=()=>new Date().toLocaleDateString("sv");
 let D,csrf,tab="orders",known,open={};
 const paid=o=>(o.payments||[]).reduce((a,p)=>a+p.amount,0),late=o=>o.due&&o.status!=="done"&&o.due<today();
-async function api(u,m="GET",b){const r=await fetch(u,{method:m,headers:{"content-type":"application/json","x-csrf":csrf||""},body:b&&JSON.stringify(b)}),j=await r.json();if(!r.ok)throw Error(j.error);return j}
-async function load(){try{const me=await api("/api/me");if(!me.logged)return $("#app").innerHTML='<div class="card">Vui lòng <a href="/">đăng nhập tại trang chủ</a> (khách) hoặc <a href="/admin.html">trang quản trị</a> (nhân viên), rồi quay lại.</div>';
-csrf=me.csrf;D=await api("/api/hub");const ids=D.orders.map(o=>o.id);
-if(known&&D.role!=="user"){const n=ids.filter(i=>!known.includes(i)).length;if(n){$("#msg").textContent="🔔 Có "+n+" đơn hàng mới";document.title="("+n+") Đơn mới";if(window.Notification&&Notification.permission==="granted")new Notification("MD Video: có "+n+" đơn mới")}}known=ids;render()}catch(e){$("#msg").textContent=e.message}}
-const chat=a=>a.map(m=>`<p><b>${E(m.by)}</b> <span class="m">${new Date(m.t).toLocaleString("vi-VN")}</span><br>${E(m.text)}</p>`).join("");
-function card(o){const u=D.role==="user",ad=D.role==="admin",edit=ad||o.assignee===D.me,p=o.progress||0;
-return `<div class="card" data-id="${E(o.id)}"><b>${E(o.code)}</b> · ${E(o.service||o.pkg)} ${u?"":`<div>${E(o.name)} · ${E(o.phone)}</div>`}
-<div class="row">${Object.entries(SN).map(([k,v])=>`<span class="${k===o.status?"":"m"}">${k===o.status?"● <b>"+v+"</b>":v}</span>`).join("›")}</div><div class="bar"><i style="width:${+p}%"></i></div>
-<div class="${late(o)?"late":"m"}">${+p}% · Deadline: ${E(o.due||"chưa đặt")}${late(o)?" (quá hạn)":""}${!u&&o.deadline?" · Khách mong muốn: "+E(o.deadline):""}</div>
-${D.role!=="staff"?`<div>Giá ${$$(o.price)} · Đã trả ${$$(paid(o))} · Còn ${$$((o.price||0)-paid(o))}</div>`:""}
+// ---- toast (thay cho dòng trạng thái cũ)
+function toast(m,k){const d=document.createElement("div");d.className="toast "+(k==="er"?"t-er":k==="in"?"t-in":"");d.innerHTML=ic(k==="er"?"alert":k==="in"?"bell":"check")+"<div>"+E(m)+"</div>";$("#ts").append(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .3s";setTimeout(()=>d.remove(),320)},k==="er"?6000:3800)}
+// ---- giao diện sáng / tối (dùng chung khóa md-theme với trang chủ)
+function theme(t){document.documentElement.dataset.theme=t;$("#th").innerHTML=ic(t==="dark"?"sun":"moon");try{localStorage.setItem("md-theme",t)}catch(e){}}
+$("#th").onclick=()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark");theme(document.documentElement.dataset.theme||"light");
+$("#bm").onclick=()=>$("#sb").classList.toggle("on");
+async function api(u,m="GET",b){const r=await fetch(u,{method:m,headers:{"content-type":"application/json","x-csrf":csrf||""},body:b&&JSON.stringify(b)}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||"Có lỗi xảy ra");return j}
+const gate=()=>{$("#tabs").innerHTML="";$("#app").innerHTML=`<div class="cd emp">${ic("user")}<b>Bạn chưa đăng nhập</b><p class="mu">Khách hàng đăng nhập tại trang chủ, nhân viên đăng nhập tại trang quản trị. Sau đó quay lại trang này.</p><div class="fr" style="justify-content:center"><a class="btn sm" href="/">Về trang chủ</a><a class="btn o sm" href="/admin.html">Trang quản trị</a></div></div>`};
+async function load(){try{const me=await api("/api/me");if(!me.logged)return gate();
+csrf=me.csrf;D=await api("/api/hub");$("#mn").textContent=me.name||me.u;$("#adl").hidden=D.role==="user";const ids=D.orders.map(o=>o.id);
+if(known&&D.role!=="user"){const n=ids.filter(i=>!known.includes(i)).length;if(n){toast("Có "+n+" đơn hàng mới","in");document.title="("+n+") Đơn mới · Hoaky STUDIO";if(window.Notification&&Notification.permission==="granted")new Notification("Hoaky STUDIO: có "+n+" đơn mới")}}
+known=ids;render()}catch(e){toast(e.message,"er")}}
+const chat=a=>(a||[]).map(m=>`<div class="hmsg${m.staff?" st":""}"><b>${E(m.by)}</b> <small>${new Date(m.t).toLocaleString("vi-VN")}</small>${E(m.text)}</div>`).join("");
+function card(o){const u=D.role==="user",ad=D.role==="admin",edit=ad||o.assignee===D.me,p=Math.max(0,Math.min(100,+o.progress||0)),keys=Object.keys(SN),cur=keys.indexOf(o.status);
+return `<article class="cd oc" data-id="${E(o.id)}"><div class="oc-h"><div><span class="oc-code">${E(o.code)}</span><span class="oc-s">${E(o.service||o.pkg||"Dịch vụ dựng video")}</span></div><span class="pill st-${E(o.status)}">${E(SN[o.status]||o.status)}</span></div>
+${u?"":`<div class="oc-c">${ic("user")} ${E(o.name)} · ${E(o.phone)}${o.assignee?" · Phụ trách: "+E(o.assignee):""}</div>`}
+<ol class="steps">${keys.map((k,i)=>`<li class="${i<cur?"done":i===cur?"on":""}">${SN[k]}</li>`).join("")}</ol>
+<div><div class="bar"><i style="width:${p}%"></i></div><div class="oc-m" style="margin-top:6px"><span>${p}% hoàn thành</span><span class="${late(o)?"late":""}">${ic("calendar")} Deadline: ${E(o.due||"chưa đặt")}${late(o)?" (quá hạn)":""}${!u&&o.deadline?" · Khách mong muốn: "+E(o.deadline):""}</span></div></div>
+${D.role!=="staff"?`<div class="mny"><div><small>Giá</small><b>${$$(o.price)}</b></div><div><small>Đã trả</small><b>${$$(paid(o))}</b></div><div><small>Còn lại</small><b>${$$((o.price||0)-paid(o))}</b></div></div>`:""}
 <details ${open[o.id]?"open":""}><summary>Chi tiết, trao đổi, lịch sử</summary>
-${!u&&edit?`<form class="row" data-f="save">${ad?`<select name="assignee"><option value="">Chưa phân công</option>${D.staff.map(s=>`<option ${s===o.assignee?"selected":""}>${E(s)}</option>`).join("")}</select><input name="price" type="number" min="0" value="${+o.price||0}" aria-label="Giá">`:""}<select name="status">${Object.entries(SN).map(([k,v])=>`<option value="${k}" ${k===o.status?"selected":""}>${v}</option>`).join("")}</select><input name="progress" type="number" min="0" max="100" value="${+p}" aria-label="Tiến độ %"><input name="due" type="date" value="${E(o.due)}"><button class="p">Lưu</button></form>`:""}
-${ad?`<form class="row" data-f="pay"><input name="amount" type="number" placeholder="Số tiền (âm = hoàn)" required><input name="note" placeholder="Ghi chú"><button>Ghi thanh toán</button></form>`+(o.payments||[]).map(x=>`<div class="m">${new Date(x.t).toLocaleDateString("vi-VN")} · ${$$(x.amount)} · ${E(x.note)}</div>`).join(""):""}
-${chat(o.msgs)}<form class="row" data-f="msg"><input name="text" placeholder="Nhắn về đơn này" required><button>Gửi</button></form>
-${o.review?`<p>${"★".repeat(o.review.stars)} ${E(o.review.text)}</p>`:u&&o.status==="done"?`<form class="row" data-f="review"><select name="stars">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} sao</option>`).join("")}</select><input name="text" placeholder="Nhận xét"><button class="p">Đánh giá</button></form>`:""}
-${o.history.map(h=>`<div class="m">${new Date(h.t).toLocaleString("vi-VN")} · ${h.by?E(h.by)+": ":""}${E(h.a)}</div>`).join("")}</details></div>`}
-const table=(h,r)=>`<div class="card x"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${E(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
-function render(){const ad=D.role==="admin",u=D.role==="user",O=D.orders,tabs={orders:u?"Đơn của tôi":"Đơn hàng",support:"Hỗ trợ",...(ad?{report:"Doanh thu & hiệu suất",backup:"Sao lưu"}:{})};
-$("#nav").innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-t="${k}" class="${k===tab?"on":""}">${v}</button>`).join("")+(u?"":'<button data-n>Bật thông báo</button>');
+${!u&&edit?`<form class="fr" data-f="save">${ad?`<label>Nhân viên<select name="assignee"><option value="">Chưa phân công</option>${D.staff.map(s=>`<option ${s===o.assignee?"selected":""}>${E(s)}</option>`).join("")}</select></label><label>Giá (đ)<input name="price" type="number" min="0" value="${+o.price||0}"></label>`:""}<label>Trạng thái<select name="status">${Object.entries(SN).map(([k,v])=>`<option value="${k}" ${k===o.status?"selected":""}>${v}</option>`).join("")}</select></label><label>Tiến độ %<input name="progress" type="number" min="0" max="100" value="${p}"></label><label>Deadline<input name="due" type="date" value="${E(o.due)}"></label><button class="btn sm">${ic("save")} Lưu</button></form>`:""}
+${ad?`<form class="fr" data-f="pay"><input name="amount" type="number" placeholder="Số tiền (âm = hoàn)" required><input name="note" placeholder="Ghi chú thanh toán"><button class="btn o sm">${ic("wallet")} Ghi thanh toán</button></form>`+(o.payments||[]).map(x=>`<div class="hlog">${new Date(x.t).toLocaleDateString("vi-VN")} · ${$$(x.amount)} · ${E(x.note)}</div>`).join(""):""}
+<h3 style="font-size:14px;margin:12px 0 4px">Trao đổi</h3>${chat(o.msgs)||'<p class="mu">Chưa có tin nhắn.</p>'}<form class="fr" data-f="msg"><input name="text" placeholder="Nhắn về đơn này" required><button class="btn sm">${ic("msg")} Gửi</button></form>
+${o.review?`<p class="rv">${"★".repeat(o.review.stars)} <span style="color:var(--ink);font-weight:400">${E(o.review.text)}</span></p>`:u&&o.status==="done"?`<form class="fr" data-f="review"><select name="stars">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} sao</option>`).join("")}</select><input name="text" placeholder="Nhận xét của bạn"><button class="btn sm">Đánh giá</button></form>`:""}
+<h3 style="font-size:14px;margin:12px 0 4px">Lịch sử xử lý</h3>${o.history.map(h=>`<div class="hlog">${new Date(h.t).toLocaleString("vi-VN")} · ${h.by?E(h.by)+": ":""}${E(h.a)}</div>`).join("")}</details></article>`}
+const table=(h,r)=>`<div class="cd tw"><table class="tbl"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(a=>`<tr>${a.map(x=>`<td>${E(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const emp=(i,t,d,btn)=>`<div class="cd emp">${ic(i)}<b>${t}</b><p class="mu">${d}</p>${btn||""}</div>`;
+function render(){const ad=D.role==="admin",u=D.role==="user",O=D.orders,
+tabs={orders:[u?"Đơn của tôi":"Đơn hàng","box"],support:["Hỗ trợ","headset"],...(ad?{report:["Doanh thu & hiệu suất","chart"],backup:["Sao lưu","shield"]}:{})};
+if(!tabs[tab])tab="orders";
+$("#tabs").innerHTML=Object.entries(tabs).map(([k,[v,i]])=>`<a data-t="${k}" class="${k===tab?"on":""}">${ic(i)} ${v}</a>`).join("")+(u?"":'<a data-n>'+ic("bell")+" Bật thông báo đơn mới</a>");
+$("#ph").textContent=tabs[tab][0];$("#pd").textContent={orders:u?"Theo dõi tiến độ các đơn bạn đã đặt.":"Phân công, tiến độ, deadline và trao đổi theo từng đơn.",support:"Gửi yêu cầu hỗ trợ và xem câu hỏi thường gặp.",report:"Thực thu, công nợ và hiệu suất nhân viên.",backup:"Sao lưu và khôi phục dữ liệu hệ thống."}[tab];
 let h="";
-if(tab==="orders"){h=`<div class="row"><span class="card">Tổng: ${O.length}</span><span class="card">Đang làm: ${O.filter(o=>o.status!=="done").length}</span><span class="card">Hoàn thành: ${O.filter(o=>o.status==="done").length}</span><span class="card late">Quá hạn: ${O.filter(late).length}</span>${u?'<a href="/order.html">+ Đặt dịch vụ</a>':""}</div><div class="grid">${[...O].sort((a,b)=>late(b)-late(a)).map(card).join("")||"Chưa có đơn."}</div>`}
-if(tab==="support"){h=(u?`<form class="card row" data-f="ticket"><input name="subject" placeholder="Tiêu đề" required><input name="text" placeholder="Bạn cần hỗ trợ gì?" required><button class="p">Gửi yêu cầu</button></form>`:"")+`<div class="grid">${D.tickets.map(k=>`<div class="card" data-id="${E(k.id)}"><b>${E(k.subject)}</b> <span class="m">${E(k.owner)} · ${k.closed?"Đã đóng":"Đang mở"}</span>${chat(k.msgs)}<form class="row" data-f="reply"><input name="text" placeholder="Trả lời" required><button>Gửi</button></form><button data-close>Đóng yêu cầu</button></div>`).join("")}${(D.faq||[]).map(f=>`<div class="card"><b>${E(f.q)}</b><p>${E(f.a)}</p></div>`).join("")}</div>`}
+if(tab==="orders"){h=`<div class="hs"><div><b>${O.length}</b><span>Tổng đơn</span></div><div><b>${O.filter(o=>o.status!=="done").length}</b><span>Đang làm</span></div><div><b>${O.filter(o=>o.status==="done").length}</b><span>Hoàn thành</span></div><div><b class="${O.filter(late).length?"late":""}">${O.filter(late).length}</b><span>Quá hạn</span></div></div>`+
+(O.length?`<div class="ocs">${[...O].sort((a,b)=>late(b)-late(a)).map(card).join("")}</div>`:emp("box","Chưa có đơn nào",u?"Hãy đặt dịch vụ đầu tiên để bắt đầu.":"Đơn mới của khách sẽ xuất hiện tại đây.",u?'<a class="btn sm" href="/order.html">Đặt dịch vụ</a>':""))}
+if(tab==="support"){h=(u?`<form class="cd fr" data-f="ticket" style="margin-bottom:16px"><input name="subject" placeholder="Tiêu đề" required><input name="text" placeholder="Bạn cần hỗ trợ gì?" required><button class="btn sm">Gửi yêu cầu</button></form>`:"")+
+`<div class="ocs">${D.tickets.map(k=>`<div class="cd oc" data-id="${E(k.id)}"><div class="oc-h"><div><span class="oc-code">${E(k.subject)}</span><span class="oc-s">${E(k.owner)}</span></div><span class="pill ${k.closed?"st-done":"st-doing"}">${k.closed?"Đã đóng":"Đang mở"}</span></div>${chat(k.msgs)}<form class="fr" data-f="reply"><input name="text" placeholder="Trả lời" required><button class="btn sm">Gửi</button></form>${k.closed?"":'<button class="btn o sm" data-close type="button">Đóng yêu cầu</button>'}</div>`).join("")}</div>`+
+((D.faq||[]).length?`<h3 style="margin:20px 0 10px">Câu hỏi thường gặp</h3><div class="ocs">${D.faq.map(f=>`<div class="cd"><b>${E(f.q)}</b><p class="mu">${E(f.a)}</p></div>`).join("")}</div>`:"")}
 if(tab==="report"){const m={};O.forEach(o=>(o.payments||[]).forEach(p=>{const k=new Date(p.t).toLocaleDateString("sv").slice(0,7);m[k]=(m[k]||0)+p.amount}));const max=Math.max(1,...Object.values(m));
-h=`<div class="card"><b>Thực thu: ${$$(O.reduce((a,o)=>a+paid(o),0))} · Công nợ: ${$$(O.reduce((a,o)=>a+Math.max(0,(o.price||0)-paid(o)),0))}</b>${Object.keys(m).sort().slice(-12).map(k=>`<div>${k}: ${$$(m[k])}<div class="bar"><i style="width:${Math.max(0,m[k]/max*100)}%"></i></div></div>`).join("")}</div>`
+h=`<div class="hs"><div><b>${$$(O.reduce((a,o)=>a+paid(o),0))}</b><span>Thực thu</span></div><div><b>${$$(O.reduce((a,o)=>a+Math.max(0,(o.price||0)-paid(o)),0))}</b><span>Công nợ</span></div></div>
+<div class="cd" style="margin-bottom:16px"><h3 style="margin-bottom:10px">Thu theo tháng</h3>${Object.keys(m).sort().slice(-12).map(k=>`<div style="margin:8px 0"><div class="oc-m"><span>${k}</span><b style="color:var(--ink)">${$$(m[k])}</b></div><div class="bar"><i style="width:${Math.max(0,m[k]/max*100)}%"></i></div></div>`).join("")||'<p class="mu">Chưa có khoản thu nào.</p>'}</div>`
 +table(["Nhân viên","Được giao","Hoàn thành","Quá hạn","Đúng hạn","Đánh giá TB"],D.staff.map(s=>{const a=O.filter(o=>o.assignee===s),d=a.filter(o=>o.status==="done"),t=d.filter(o=>o.due&&o.doneAt),r=d.filter(o=>o.review);return[s,a.length,d.length,a.filter(late).length,t.length?Math.round(t.filter(o=>new Date(o.doneAt).toLocaleDateString("sv")<=o.due).length/t.length*100)+"%":"—",r.length?(r.reduce((x,o)=>x+o.review.stars,0)/r.length).toFixed(1):"—"]}))}
-if(tab==="backup")h=`<div class="card"><p>File sao lưu chứa dữ liệu khách hàng và mật khẩu đã băm, hãy cất giữ kín. Ảnh/video trong <code>data/uploads</code> cần chép riêng.</p><div class="row"><input id="pw" type="password" placeholder="Mật khẩu admin" autocomplete="current-password"><button class="p" data-b>Tải bản sao lưu</button></div><p>Khôi phục (ghi đè dữ liệu hiện tại, mọi người phải đăng nhập lại):</p><div class="row"><input id="file" type="file" accept=".json"><button data-r>Khôi phục</button></div></div>`;
+if(tab==="backup")h=`<div class="cd mix"><p class="mu" style="margin:0">File sao lưu chứa dữ liệu khách hàng và mật khẩu đã băm, hãy cất giữ kín. Ảnh/video trong <code>data/uploads</code> cần chép riêng.</p><div class="row"><input id="pw" type="password" placeholder="Mật khẩu admin" autocomplete="current-password"><button class="btn sm" data-b type="button">${ic("download")} Tải bản sao lưu</button></div><p class="mu" style="margin:0">Khôi phục (ghi đè dữ liệu hiện tại, mọi người phải đăng nhập lại):</p><div class="row"><input id="file" type="file" accept=".json"><button class="btn o sm" data-r type="button">${ic("upload")} Khôi phục</button></div></div>`;
 $("#app").innerHTML=h}
-async function run(fn){try{$("#msg").textContent="";await fn()}catch(e){$("#msg").textContent=e.message}}
+async function run(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){toast(e.message,"er")}}
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,k=f.dataset.f,id=f.closest("[data-id]")?.dataset.id,b=Object.fromEntries(new FormData(f)),base="/api/hub/orders/"+id;
-run(async()=>{await api(k==="ticket"?"/api/hub/tickets":k==="reply"?"/api/hub/tickets/"+id:k==="save"?base:base+"/"+k,k==="save"?"PUT":"POST",b);document.activeElement.blur();await load()})});
-document.addEventListener("click",e=>{const t=e.target,d=t.dataset;
-if(d.t){tab=d.t;render()}if("n"in d)window.Notification?.requestPermission();
+run(async()=>{await api(k==="ticket"?"/api/hub/tickets":k==="reply"?"/api/hub/tickets/"+id:k==="save"?base:base+"/"+k,k==="save"?"PUT":"POST",b);document.activeElement.blur();await load()},{save:"Đã lưu thay đổi",pay:"Đã ghi nhận thanh toán",msg:"Đã gửi tin nhắn",review:"Cảm ơn bạn đã đánh giá",ticket:"Đã gửi yêu cầu hỗ trợ",reply:"Đã gửi trả lời"}[k])});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-t],[data-n],[data-close],[data-b],[data-r],summary")||e.target,d=t.dataset||{};
+if(d.t){tab=d.t;$("#sb").classList.remove("on");render();window.scrollTo(0,0)}if("n"in d){window.Notification?.requestPermission().then(p=>toast(p==="granted"?"Đã bật thông báo đơn mới":"Trình duyệt chưa cho phép thông báo",p==="granted"?"":"in"))}
 if(t.tagName==="SUMMARY"){const id=t.closest("[data-id]").dataset.id;open[id]=!t.parentNode.open}
-if("close"in d)run(async()=>{await api("/api/hub/tickets/"+t.closest("[data-id]").dataset.id,"POST",{closed:true});await load()});
-if("b"in d)run(async()=>{const j=await api("/api/hub/backup","POST",{pw:$("#pw").value}),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(j)]));a.download="md-backup-"+today()+".json";a.click()});
-if("r"in d)run(async()=>{const f=$("#file").files[0];if(!f)throw Error("Chọn file sao lưu");if(t.textContent!=="Bấm lần nữa để xác nhận")return t.textContent="Bấm lần nữa để xác nhận";await api("/api/hub/restore","POST",{pw:$("#pw").value,file:JSON.parse(await f.text())});location.reload()})});
+if("close"in d)run(async()=>{await api("/api/hub/tickets/"+t.closest("[data-id]").dataset.id,"POST",{closed:true});await load()},"Đã đóng yêu cầu");
+if("b"in d)run(async()=>{const j=await api("/api/hub/backup","POST",{pw:$("#pw").value}),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(j)]));a.download="md-backup-"+today()+".json";a.click()},"Đã tạo bản sao lưu");
+if("r"in d)run(async()=>{const f=$("#file").files[0];if(!f)throw Error("Chọn file sao lưu");if(!t.dataset.sure){t.dataset.sure="1";t.textContent="Bấm lần nữa để xác nhận";return}await api("/api/hub/restore","POST",{pw:$("#pw").value,file:JSON.parse(await f.text())});location.reload()})});
 // tự làm mới, không xoá nội dung đang nhập
 setInterval(()=>{if(D&&tab!=="backup"&&![...document.querySelectorAll("#app input:not([type=number]):not([type=date]),#app textarea")].some(i=>i.value)&&!$("#app").contains(document.activeElement))load()},30000);load();
 </script></body></html>

@@ -1,0 +1,49 @@
+/* Thanh thông báo (toast) dùng chung. MD_FLASH.show({k,title,msg,ms,redirect:{url,sec},actions:[{t,href}]})
+   Có thể hẹn hiển thị ở trang kế tiếp bằng sessionStorage["md-flash"]. */
+(function () {
+  var css = ".mdf{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));z-index:400;width:min(92vw,470px);transform:translate(-50%,-140%);opacity:0;display:flex;gap:12px;align-items:flex-start;padding:14px 14px 18px 16px;border-radius:16px;background:#fff;color:#20264a;border:1px solid #e8e9f5;box-shadow:0 18px 50px rgba(32,38,74,.22);font:500 14px/1.45 'Be Vietnam Pro',system-ui,sans-serif;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .35s;overflow:hidden;box-sizing:border-box}.mdf *{box-sizing:border-box}"
+    + ".mdf.mdf-in{transform:translate(-50%,0);opacity:1}.mdf.mdf-out{transform:translate(-50%,-140%);opacity:0}"
+    + ".mdf::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--fc,#22c55e)}"
+    + ".mdf.er{--fc:#ef4444}.mdf .mdf-fi{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--fc,#22c55e);color:#fff;animation:mdf-pop .5s .15s both}"
+    + ".mdf .mdf-fi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}"
+    + ".mdf .mdf-fb{flex:1;min-width:0}.mdf .mdf-fb b{display:block;font-size:15px}.mdf .mdf-fm{color:#5b617e;margin-top:2px;word-break:break-word}.mdf .mdf-fc{color:#6655f5;font-weight:600;margin-top:4px}"
+    + ".mdf .mdf-fa{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mdf .mdf-fa a,.mdf .mdf-fa button{font:inherit;font-weight:700;font-size:13px;padding:7px 13px;border-radius:99px;border:0;cursor:pointer;text-decoration:none;background:#6655f5;color:#fff}.mdf .mdf-fa .o{background:#f1efff;color:#6655f5}"
+    + ".mdf .mdf-fa a,.mdf .mdf-fa button{width:auto!important;margin:0!important;box-shadow:none!important;transform:none!important;border-radius:99px!important;background:#6655f5!important;color:#fff!important;border:0!important;padding:7px 13px!important;line-height:1.3!important}.mdf .mdf-fa .o{background:#f1efff!important;color:#6655f5!important}.mdf .mdf-fa a:hover,.mdf .mdf-fa button:hover{background:#5847e8!important;box-shadow:none!important}.mdf .mdf-fa .o:hover{background:#e6e2ff!important}"
+    + ".mdf .mdf-fx{flex:none;width:auto!important;height:auto!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;border-radius:6px!important;color:#858ba8!important;font-size:20px;line-height:1;cursor:pointer;padding:2px 6px!important}.mdf .mdf-fx:hover{background:#f1efff!important;color:#20264a!important;box-shadow:none!important}"
+    + ".mdf .mdf-fp{position:absolute;left:5px;right:0;bottom:0;height:4px;background:#f1efff}.mdf .mdf-fp i{display:block;height:100%;width:100%;background:var(--fc,#22c55e);transform-origin:left;animation:mdf-bar linear forwards}"
+    + "@keyframes mdf-bar{to{transform:scaleX(0)}}@keyframes mdf-pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}"
+    + "@media(prefers-reduced-motion:reduce){.mdf,.mdf .mdf-fi{transition:none;animation:none}.mdf .mdf-fp i{animation:none}}";
+  function style() { if (document.getElementById("mdf-css")) return; var s = document.createElement("style"); s.id = "mdf-css"; s.textContent = css; document.head.appendChild(s) }
+  function h(t, c, p, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (p) p.appendChild(e); return e }
+
+  function show(o) {
+    style(); o = o || {};
+    var d = h("div", "mdf" + (o.k === "er" ? " er" : ""), document.body);
+    d.setAttribute("role", o.k === "er" ? "alert" : "status");
+    var fi = h("span", "mdf-fi", d);
+    fi.innerHTML = o.k === "er" ? '<svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var fb = h("div", "mdf-fb", d); h("b", "", fb, o.title || "Thành công");
+    if (o.msg) h("div", "mdf-fm", fb, o.msg);
+    var timer = 0, closed = false;
+    function close() { if (closed) return; closed = true; clearInterval(timer); d.classList.remove("mdf-in"); d.classList.add("mdf-out"); setTimeout(function () { d.remove() }, 500) }
+    var total = o.redirect ? (o.redirect.sec || 4) : Math.round((o.ms || 6000) / 1000), left = total;
+    if (o.redirect) {
+      var fc = h("div", "mdf-fc", fb, ""), say = function () { fc.textContent = "Tự động về trang chủ sau " + left + " giây…" }; say();
+      var go = function () { clearInterval(timer); location.href = o.redirect.url || "/" };
+      var fa = h("div", "mdf-fa", fb), b = h("button", "", fa, "Về trang chủ ngay"); b.type = "button"; b.onclick = go;
+      timer = setInterval(function () { left--; if (left <= 0) go(); else say() }, 1000);
+    } else if (o.actions && o.actions.length) {
+      var fa2 = h("div", "mdf-fa", fb); o.actions.forEach(function (a, i) { var l = h("a", i ? "o" : "", fa2, a.t); l.href = a.href });
+    }
+    if (!o.redirect) timer = setTimeout(close, total * 1000);
+    var x = h("button", "mdf-fx", d, "×"); x.type = "button"; x.setAttribute("aria-label", "Đóng"); x.onclick = function () { if (o.redirect) { clearInterval(timer); } close() };
+    var p = h("div", "mdf-fp", d), i = h("i", "", p); i.style.animationDuration = total + "s";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("mdf-in") }) });
+    return { close: close };
+  }
+  window.MD_FLASH = { show: show };
+  try {
+    var f = sessionStorage.getItem("md-flash");
+    if (f) { sessionStorage.removeItem("md-flash"); var go = function () { show(JSON.parse(f)) }; if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else setTimeout(go, 400) }
+  } catch (e) {}
+})();

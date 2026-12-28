@@ -1,5 +1,5 @@
 // Phân công, tiến độ, deadline, trao đổi, thanh toán, đánh giá, hỗ trợ, sao lưu
-module.exports=(app,{auth,rd,wr,log,getUsers,setUsers,check,content,revokeAll,hit,ST})=>{
+module.exports=(app,{auth,rd,wr,log,getUsers,setUsers,check,content,revokeAll,hit,ST,permsOf})=>{
 const A=auth("admin"),ANY=auth(),txt=(v,n=1000)=>String(v||"").trim().slice(0,n),tries=new Map();
 const err=(s,m,c=400)=>s.status(c).json({error:m});
 const role=q=>q.user.role,staff=q=>role(q)!=="user";
@@ -13,6 +13,7 @@ const order=(q,s,fn)=>{const a=rd("leads.json",[]),l=a.find(x=>x.id===q.params.i
  if(!l||(!staff(q)&&l.owner!==q.user.u))return err(s,"Không tìm thấy đơn",404);
  const note=fn(l);if(!note)return;l.history.push({t:Date.now(),by:q.user.u,a:note});wr("leads.json",a);log("lead_update",{by:q.user.u,code:l.code,ch:[note]});s.json({ok:true})};
 app.put("/api/hub/orders/:id",auth("admin","staff"),(q,s)=>order(q,s,l=>{const b=q.body||{},ad=role(q)==="admin",ch=[];
+ if(!permsOf(q.user.u).includes("orders_edit"))return void err(s,"Tài khoản chưa được cấp quyền sửa đơn",403);
  if(!ad&&l.assignee!==q.user.u)return void err(s,"Đơn này không được giao cho bạn",403);
  if(ad&&"assignee"in b&&b.assignee!==(l.assignee||"")){if(b.assignee&&!getUsers().some(u=>u.u===b.assignee&&u.role!=="user"))return void err(s,"Nhân viên không tồn tại");l.assignee=b.assignee;ch.push("Phân công nhân viên")}
  if("due"in b&&b.due!==(l.due||"")){if(b.due&&!/^\d{4}-\d\d-\d\d$/.test(b.due))return void err(s,"Ngày không hợp lệ");l.due=b.due;ch.push("Deadline: "+(b.due||"bỏ"))}
@@ -33,7 +34,7 @@ app.post("/api/hub/tickets",auth("user"),(q,s)=>{const subject=txt(q.body.subjec
 app.post("/api/hub/tickets/:id",ANY,(q,s)=>{const a=rd("tickets.json",[]),k=a.find(x=>x.id===q.params.id);
  if(!k||(!staff(q)&&k.owner!==q.user.u))return err(s,"Không tìm thấy",404);const t=txt(q.body.text);
  if(t&&k.msgs.length<200){k.msgs.push({t:Date.now(),by:q.user.u,staff:staff(q),text:t});k.closed=false}if(q.body.closed)k.closed=true;wr("tickets.json",a);s.json({ok:true})});
-const FILES=["leads","users","content","tickets","meta","products","hero-media","intro-audio"];
+const FILES=["leads","users","content","tickets","meta","products","hero-media","branding"];
 const snapshot=()=>Object.fromEntries(FILES.map(n=>[n,rd(n+".json",null)]).filter(x=>x[1]!==null));
 const confirm=(q,s)=>{if(hit(tries,q.user.u,10,6e5))return void err(s,"Thử quá nhiều lần",429);if(!check(q.user.u,String(q.body.pw||"")))return void err(s,"Sai mật khẩu",401);return true};
 app.post("/api/hub/backup",A,(q,s)=>{if(!confirm(q,s))return;log("backup_download",{by:q.user.u});s.json({app:"md-video",at:new Date().toISOString(),data:snapshot()})});

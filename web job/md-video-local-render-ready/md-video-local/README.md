@@ -1,13 +1,12 @@
-# MD Video Editing
+# Hoaky STUDIO
 1. `npm install && npm start` → http://localhost:3000 (trang đặt dịch vụ: /order.html, quản trị: /admin.html)
 2. Lần chạy đầu hệ thống tạo tài khoản admin với mật khẩu ngẫu nhiên, in ra terminal; bạn sẽ được nhắc đổi ngay.
 3. Triển khai thật: đặt `COOKIE_SECURE=1`, `TRUST_PROXY=1`, `HOST=0.0.0.0`, `SITE_URL=https://tenmien`, chạy sau Caddy (xem Caddyfile) để có HTTPS.
 4. Dữ liệu: thư mục data/ (leads.json, users.json, content.json, audit.log, backup/ tự sao lưu mỗi ngày).
 
 5. Quản lý sản phẩm: đăng nhập /admin.html bằng tài khoản admin, vào “Quản lý sản phẩm & media”, chọn ảnh (JPG/PNG/WebP, tối đa 8 MB) hoặc video (MP4/WebM/MOV, tối đa 35 MB), thêm tên/mô tả và đăng. Nội dung được lưu trong data/products.json và tệp media trong data/uploads/; mục “Sản phẩm & dự án” trên trang chủ tự tải nội dung mới. Chỉ admin được đăng/xóa.
-\n6. Nhạc nền intro: quản trị viên vào `/admin.html` → mục “Nhạc nền video intro” để bật/tắt và chỉnh âm lượng. Tệp nhạc mặc định nằm tại `public/intro-music.mp3`; cài đặt được lưu trong `data/intro-audio.json`. Nếu trình duyệt chặn tự phát âm thanh, khách truy cập có thể chạm nút “Bật nhạc” trên màn hình mở đầu.\n
 
-7. Trang Dịch vụ: có 3 gói, mỗi gói hiển thị giá, thời lượng, chức năng (sửa trong mảng `P` ở đầu phần `<script>` của `public/index.html`) và khung “Sản phẩm tham khảo” chỉ gồm ảnh/video, khách không chỉnh sửa được. Thêm và xóa sản phẩm tham khảo chỉ làm ở /admin.html → “Quản lý sản phẩm & media”: chọn gói trước khi đăng, hoặc đổi gói bằng ô chọn trên từng mục; “Chỉ hiện ở trang chủ” nghĩa là không gán gói. Dữ liệu trong data/products.json (trường `pkg`: 0, 1, 2 hoặc rỗng). Chỉ tài khoản admin được thêm/xóa; staff không thấy mục này.
+7. Trang Dịch vụ: có 3 gói, mỗi gói hiển thị giá, thời lượng, chức năng (sửa trong `public/packages.js`) và khung “Sản phẩm tham khảo” chỉ gồm ảnh/video, khách không chỉnh sửa được. Thêm và xóa sản phẩm tham khảo chỉ làm ở /admin.html → “Quản lý sản phẩm & media”: chọn gói trước khi đăng, hoặc đổi gói bằng ô chọn trên từng mục; “Chỉ hiện ở trang chủ” nghĩa là không gán gói. Dữ liệu trong data/products.json (trường `pkg`: 0, 1, 2 hoặc rỗng). Chỉ tài khoản admin được thêm/xóa; staff không thấy mục này.
 
 8. Giao diện (UI) theo thiết kế mới: nền tối kiểu điện ảnh, màu nhấn xanh chanh (#a3e635), tiêu đề in nghiêng viết hoa, dải phim ở đầu/cuối các khối. Gồm trang chủ (hero, chọn loại video, nội dung đã thực hiện, gói dịch vụ, quy trình, banner liên hệ), trang Dịch vụ, trang Đặt dịch vụ (/order.html) và trang quản trị (/admin.html, có thanh điều hướng bên trái). Đổi màu chủ đạo bằng cách thay mã #a3e635 trong 3 file public/*.html.
 
@@ -40,8 +39,8 @@ Mở `http://localhost:3000`. Dữ liệu runtime được lưu trong `data/` c�
 
 ## Trang người dùng dạng dashboard (mới)
 
-- `/` (`public/index.html`): bảng điều khiển pastel theo thiết kế mới — thanh bên (Trang chủ, Dự án, Mẫu video, Công cụ sáng tạo, Thư viện, Thanh toán, Cài đặt, Trợ giúp), tìm kiếm (Ctrl+K), thông báo, chế độ tối, thống kê nhanh, dự án gần đây, hoạt động gần đây, video nổi bật, gói dịch vụ và form nhận tư vấn.
-- `/landing.html`: trang giới thiệu cũ (có video intro + nhạc nền).
+- `/` (`public/index.html`): bảng điều khiển pastel theo thiết kế mới — thanh bên (Trang chủ, Dự án, Gói dịch vụ, Công cụ sáng tạo, Thư viện, Thanh toán, Cài đặt, Trợ giúp), tìm kiếm (Ctrl+K), thông báo, chế độ tối, thống kê nhanh, dự án gần đây, hoạt động gần đây, video nổi bật, gói dịch vụ và form nhận tư vấn.
+- `/landing.html`: trang giới thiệu cũ (có intro logo).
 - API công khai mới: `GET /api/public-stats` (thêm `?count=1` để tính lượt truy cập, mỗi IP tối đa 1 lần/30 phút) và `GET /api/activity` (hoạt động đã ẩn danh, không lộ tên/SĐT khách). Lượt truy cập lưu ở `data/visits.json`.
 
 ## Tài khoản: khách hàng, nhân viên, admin
@@ -53,37 +52,47 @@ Mở `http://localhost:3000`. Dữ liệu runtime được lưu trong `data/` c�
 
 ## Intro logo 3 giây & thư viện
 
-- Khi vào `/`, trang phát video `public/assets/logo-intro.mp4` (3 giây, không tiếng) rồi tự vào giao diện; có nút "Bỏ qua", mỗi phiên trình duyệt chỉ phát một lần và bỏ qua nếu máy bật "giảm chuyển động". Muốn đổi video: thay file này bằng video mới (nên ≤ 3 giây, H.264). Nếu video lỗi, trang hiện logo động thay thế.
+- Khi vào `/`, trang phát video `public/assets/logo-intro.mp4` (3 giây, không tiếng) rồi tự vào giao diện; có nút "Bỏ qua", mỗi phiên trình duyệt chỉ phát một lần và bỏ qua nếu máy bật "giảm chuyển động". Từ bản cập nhật 03, logo/video intro đổi ngay trong /admin.html → “Logo & liên hệ” (không cần thay file). Nếu video lỗi, trang hiện logo động thay thế.
 - Icon giao diện là bộ SVG nhúng sẵn trong `index.html` (không cần tải thêm). Thư viện có lọc theo loại, theo gói dịch vụ, sắp xếp và đếm số mục.
 
 ## Trung tâm làm việc (/hub.html)
 Phân công, tiến độ, deadline, trao đổi, thanh toán, báo cáo, hỗ trợ, sao lưu. Kiểm tra quy trình: `node test-flow.js`.
 
-## Đăng lên GitHub
+## Bản cập nhật 01
 
-```bash
-git init
-git add .
-git commit -m "MD Video Editing"
-git branch -M main
-git remote add origin https://github.com/<tai-khoan>/<ten-repo>.git
-git push -u origin main
-```
+- **Gói dịch vụ**: mục "Mẫu video" đổi thành "Gói dịch vụ" (`/#goi-dich-vu`, link cũ `#mau-video` vẫn chạy). Danh sách gói, giá, chức năng nằm ở `public/packages.js` và dùng chung cho trang chủ và `/order.html`.
+- **Chọn tư vấn → `/order.html`**: mọi nút "Nhận tư vấn / Chọn gói / Bắt đầu ngay" chuyển sang trang đặt dịch vụ, tự chọn sẵn gói (`?pkg=`). Form tự điền họ tên, SĐT, email nếu khách đã đăng nhập. Popup tư vấn cũ đã bỏ.
+- **Thư viện (`#thu-vien`)**: gồm cả ảnh/video đăng ở "Sản phẩm & media" lẫn "Ảnh / video đầu trang"; tự làm mới khi mở mục, khi quay lại tab và mỗi 60 giây; có nút "Làm mới", trạng thái đang tải/trống, nhãn "Mới". API `products`, `hero-media`, `activity` không còn bị cache.
+- **Thanh thông báo cập nhật**: khi có video/ảnh mới (trong 7 ngày, chưa xem) trang chủ hiện thanh thông báo kèm ảnh thu nhỏ và nút "Xem ngay"; chuông thông báo hiển thị thumbnail. Ở admin, mọi `alert()` được thay bằng toast; khi đăng media có thanh tiến trình, ảnh xem trước và nút xem thư viện / trang chủ.
+- **Công cụ sáng tạo kịch bản** (`public/script-tool.js`): 8 mục tiêu, 5 phong cách, 5 nền tảng, 4 mức thời lượng, đối tượng; xuất 3 hook, bảng phân cảnh theo thời gian, caption, hashtag, CTA, nhạc và nhịp dựng, checklist quay, mẹo dựng; có "Tạo lại", "Sao chép", "Nhờ MD dựng video này" (chuyển kịch bản sang order.html).
+- **hub.html** dùng chung `public/md-ui.css` với trang chủ (sidebar, thẻ, nút, chế độ tối, toast).
+- **Admin**: icon SVG (`public/icons.svg`) thay emoji; "Phiếu yêu cầu" dạng bảng cột: Mã phiếu | Khách hàng | Gói/nền tảng | Hạn & ngân sách | Trạng thái | Thao tác, bấm hàng để xem nội dung, tệp đính kèm, xử lý và lịch sử. Giao diện riêng ở `public/admin-ui.css`.
 
-- `.gitignore` đã loại `data/` (đơn hàng, tài khoản, tệp khách tải lên), `.env` và `node_modules/`, nên dữ liệu thật và mật khẩu không bị đưa lên GitHub.
-- Mỗi lần push, GitHub Actions (`.github/workflows/ci.yml`) tự chạy `npm test`.
-- **Lưu ý:** GitHub chỉ lưu mã nguồn. GitHub Pages chỉ chạy được web tĩnh, không chạy được `server.js` (đăng nhập, đơn hàng, upload). Để website chạy đầy đủ, hãy triển khai repo này lên dịch vụ chạy Node.js/Docker (Render, Railway, Fly.io, VPS...) bằng `Dockerfile` có sẵn, đặt biến môi trường như `.env.example` và gắn ổ đĩa lưu trữ cho thư mục `data/`.
+## Bản cập nhật 03
 
-## Triển khai trên Render bằng Docker
+- **Đã xóa nhạc intro**: bỏ file `intro-music.mp3`, API `/api/intro-audio`, mục “Nhạc nền” ở admin và nút “Bật nhạc” ở trang giới thiệu. `data/intro-audio.json` cũ (nếu có) không còn được dùng, có thể xóa.
+- **Admin → “Logo & liên hệ”** (chỉ admin):
+  - *Logo website*: PNG/JPG/WebP ≤ 3 MB; áp dụng cho menu, đầu trang chủ / đặt dịch vụ / trung tâm làm việc / admin / trang giới thiệu và favicon. Nút “Về mặc định” trả lại `assets/logo.webp`.
+  - *Logo chạy khi vào trang*: video MP4/WebM ≤ 15 MB hoặc ảnh PNG/JPG/WebP ≤ 5 MB; bật/tắt; thời gian chạy 1–8 giây (mặc định 3 giây); có xem thử. Mặc định phát mỗi lần vào trang chủ (có tùy chọn “chỉ phát 1 lần mỗi phiên”), có nút “Bỏ qua”. Mặc định vẫn là `assets/logo-intro.mp4`.
+  - *Liên hệ nhanh*: Facebook, Messenger, Zalo, điện thoại + công tắc bật/tắt icon nổi. Ô nào để trống thì icon đó tự ẩn. Link được làm sạch ở server (chỉ http/https/tel; số Zalo tự đổi thành `zalo.me/số`).
+  - API: `GET /api/branding` (công khai), `PUT /api/branding` (admin); dữ liệu ở `data/branding.json`, tệp ở `data/uploads/brand-*`. Branding được đưa vào sao lưu/khôi phục.
+- **Icon liên hệ nổi ở trang chủ** (`public/contact-fab.js`): Facebook, Messenger, Zalo, Gọi ngay; hiệu ứng xuất hiện lần lượt, vòng sóng, lắc nhẹ icon Facebook, nhãn khi di chuột, thu gọn/mở rộng (nhớ lựa chọn), tôn trọng chế độ “giảm chuyển động”. Chân trang cũng tự lấy link từ admin. Trang `/order.html` có thêm link Facebook.
+- **Gửi yêu cầu thành công** (`public/flash.js`): hiện thanh thông báo kèm mã phiếu, đếm ngược 4 giây rồi tự về trang chủ (có nút “Về trang chủ ngay”); trang chủ hiện lại thông báo kèm mã phiếu và bỏ qua intro. Nút gửi bị khóa trong lúc chờ để tránh gửi trùng.
+- **CSV mới** (`GET /api/export.csv`, nút “Xuất CSV” ở admin, theo đúng bộ lọc đang chọn; hỗ trợ `?status=&pkg=&from=&to=&q=`):
+  - Tiêu đề tiếng Việt, 24 cột: mã phiếu, ngày tạo, khách, SĐT, email, gói/dịch vụ, nền tảng, hạn khách cần, ngân sách, giá chốt, đã thanh toán, còn lại, trạng thái, tiến độ, nhân viên, deadline nội bộ, mã giảm giá, link mẫu, yêu cầu, số tệp, đánh giá, ghi chú nội bộ, cập nhật gần nhất, tài khoản khách.
+  - Giờ Việt Nam `dd/MM/yyyy HH:mm`; trạng thái bằng tiếng Việt; SĐT dạng `0345 514 067` nên Excel không làm mất số 0; tiền là số thuần (VNĐ) để cộng/lọc được.
+  - Có BOM UTF-8 + xuống dòng CRLF (mở thẳng bằng Excel, Google Sheets); tên tệp `md-video_phieu-yeu-cau_YYYY-MM-DD.csv`; chống công thức độc hại (ô bắt đầu bằng `= + - @` được thêm dấu `'`).
 
-Repository cần chứa `render.yaml` ở thư mục gốc. Trên Render chọn **New → Blueprint**, kết nối repository và kiểm tra cấu hình trước khi Apply.
+## Bản cập nhật 04
 
-Blueprint tạo một Docker Web Service, health check tại `/healthz` và Persistent Disk 1 GB gắn vào `/app/data`. Thư mục này chứa tài khoản, đơn hàng, nội dung quản trị và ảnh/video upload; không xóa hoặc thay mount path nếu muốn giữ dữ liệu.
+- **Đã xóa nút mạng xã hội nổi dạng chữ** (Zalo / Facebook / Messenger / Gọi điện ở góc phải trang chủ và trang đặt dịch vụ). Chỉ còn các icon liên hệ tròn (`public/contact-fab.js`), vẫn đổi/ẩn được trong admin → “Logo & liên hệ”.
+- **Đổi tên website** ở admin → “Logo & liên hệ” → “Tên & logo website” (tối đa 60 ký tự). Tên áp dụng cho menu, đầu trang, tiêu đề tab, chân trang, admin và trang giới thiệu. Lưu tại `data/branding.json` (`siteName`).
+- **Sửa intro không chạy**: trước đây intro chỉ phát 1 lần mỗi phiên và bị bỏ qua nếu máy bật “giảm chuyển động”. Nay mặc định phát mỗi lần vào trang chủ và không còn bị chặn bởi “giảm chuyển động”. Có công tắc “Chỉ phát 1 lần mỗi phiên” trong admin. Sau khi gửi yêu cầu và tự về trang chủ, intro được bỏ qua một lần.
 
-**Lưu ý chi phí:** Persistent Disk yêu cầu dịch vụ trả phí trên Render. Blueprint dùng compute plan `0.5c-512mb` và disk 1 GB; kiểm tra giá hiện hành trên Render trước khi Apply. Dịch vụ có disk chạy một instance và có thể gián đoạn ngắn khi deploy.
+## Bản cập nhật 05 (kiểm thử & sửa lỗi)
 
-Trong bước tạo Blueprint, nhập:
-- `SITE_URL` là tùy chọn; ứng dụng tự dùng URL do Render cấp nếu không đặt biến này.
-- `ADMIN_PASS`: mật khẩu quản trị mạnh, riêng biệt và không dùng lại mật khẩu khác.
-
-`ADMIN_USER` mặc định là `admin`. Không đưa mật khẩu vào GitHub hoặc README. Nếu `data/users.json` đã tồn tại, thông tin admin ban đầu không tự ghi đè tài khoản hiện có.
+- **Thông báo "Gửi yêu cầu thành công" ở `/order.html`**: trước đây nút "×" bị CSS nút toàn trang kéo giãn 100% nên khung thông báo vỡ (chữ rớt từng ký tự, cao ~900px). `public/flash.js` nay tự cô lập kiểu nút, đổi class `in/out` thành `mdf-in/mdf-out` để không trùng class layout của trang. Hiển thị đúng trên máy tính và điện thoại.
+- **Admin – khôi phục ba hàm bị thiếu** `addProduct`, `addHeroMedia`, `loadHeroMedia`: trước đó nút "Đăng media", "Đăng lên đầu trang" không chạy và `init()` dừng giữa chừng nên khối "Logo & liên hệ" không tải. Các phần tải của admin nay độc lập, lỗi một phần không làm hỏng phần khác; xóa sản phẩm có báo lỗi.
+- **Admin – Nhật ký hoạt động** tự làm mới mỗi lần mở mục, hiển thị giờ Việt Nam.
+- **CSP**: cho phép `blob:` với ảnh/video để ảnh xem trước (logo, intro, thumbnail khi đăng media) hiện được.
+- **Form đặt dịch vụ**: gửi quá nhanh (<2,5 giây sau khi tải trang) trước đây trả "thành công" nhưng không lưu phiếu và hiện "mã: undefined". Nay báo "vui lòng chờ vài giây rồi bấm Gửi lại"; trang cũng không báo thành công nếu server không trả mã phiếu.
