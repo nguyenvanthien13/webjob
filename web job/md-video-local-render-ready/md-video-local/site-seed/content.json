@@ -1,0 +1,50 @@
+{
+ "contact": {
+  "facebook": "",
+  "messenger": "",
+  "zalo": "https://zalo.me/0345514067",
+  "phone": "",
+  "floating": true
+ },
+ "promo": "",
+ "pricing": [
+  {
+   "name": "Basic",
+   "price": "Từ 300.000đ",
+   "items": [
+    "Cắt ghép cơ bản",
+    "Nhạc nền",
+    "1 lần chỉnh sửa"
+   ]
+  },
+  {
+   "name": "Standard",
+   "price": "Từ 800.000đ",
+   "items": [
+    "Hiệu ứng, phụ đề",
+    "Chỉnh màu",
+    "2 lần chỉnh sửa"
+   ]
+  },
+  {
+   "name": "Premium",
+   "price": "Liên hệ",
+   "items": [
+    "Motion graphics",
+    "Kịch bản + dựng",
+    "3 lần chỉnh sửa"
+   ]
+  }
+ ],
+ "portfolio": [],
+ "faq": [
+  {
+   "q": "Bao lâu hoàn thành?",
+   "a": "Thường 2–5 ngày tùy độ phức tạp."
+  }
+ ],
+ "policy": {
+  "revision": "Mỗi gói có số lần chỉnh sửa riêng; chỉnh sửa thêm tính phí.",
+  "payment": "Đặt cọc 50%, thanh toán phần còn lại khi bàn giao. Hoàn cọc nếu chưa bắt đầu dựng."
+ }
+}

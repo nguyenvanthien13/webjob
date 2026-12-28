@@ -1,0 +1,65 @@
+[
+ {
+  "id": "mxrjhozgb7761aed",
+  "title": "Sản phẩm mới",
+  "description": "",
+  "pkg": 0,
+  "type": "video",
+  "file": "mxrjhozgb7761aed.mp4",
+  "createdAt": 1797510752190
+ },
+ {
+  "id": "mxrjhmpuc23203f1",
+  "title": "Sản phẩm mới",
+  "description": "",
+  "pkg": 1,
+  "type": "video",
+  "file": "mxrjhmpuc23203f1.mp4",
+  "createdAt": 1797510749254
+ },
+ {
+  "id": "mxrjhjjz02ae2e1f",
+  "title": "Sản phẩm mới",
+  "description": "",
+  "pkg": 2,
+  "type": "video",
+  "file": "mxrjhjjz02ae2e1f.mp4",
+  "createdAt": 1797510745154
+ },
+ {
+  "id": "mxrjhgz3272d96b7",
+  "title": "Sản phẩm mới",
+  "description": "",
+  "pkg": 0,
+  "type": "video",
+  "file": "mxrjhgz3272d96b7.mp4",
+  "createdAt": 1797510741810
+ },
+ {
+  "id": "mxrjhdz42be531f7",
+  "title": "Sản phẩm mới",
+  "description": "",
+  "pkg": 1,
+  "type": "video",
+  "file": "mxrjhdz42be531f7.mp4",
+  "createdAt": 1797510737925
+ },
+ {
+  "id": "mxrj91js8935956b",
+  "title": "Sản phẩm mới",
+  "description": "",
+  "pkg": 2,
+  "type": "image",
+  "file": "mxrj91js8935956b.jpg",
+  "createdAt": 1797510348570
+ },
+ {
+  "id": "mxpg32od2115217d",
+  "title": "Sản phẩm mới",
+  "description": "",
+  "pkg": 1,
+  "type": "video",
+  "file": "mxpg32od2115217d.mp4",
+  "createdAt": 1797384098894
+ }
+]

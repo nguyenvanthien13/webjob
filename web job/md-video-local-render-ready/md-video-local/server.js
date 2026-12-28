@@ -4,6 +4,20 @@ const PORT=process.env.PORT||3000,HOST=process.env.HOST||"127.0.0.1",SECURE=proc
 const D=path.join(__dirname,"data"),UP=path.join(D,"uploads");fs.mkdirSync(UP,{recursive:true});
 const F=n=>path.join(D,n),rd=(n,d)=>{try{return JSON.parse(fs.readFileSync(F(n),"utf8"))}catch{return d}};
 const wr=(n,v)=>{const t=F(n)+".tmp";fs.writeFileSync(t,JSON.stringify(v,null,1));fs.renameSync(t,F(n))};
+// Initialize public content on fresh deployments without replacing admin edits.
+const seed=path.join(__dirname,"site-seed");
+for(const name of ["branding.json","hero-media.json","products.json","content.json"]){
+ const source=path.join(seed,name);
+ if(fs.existsSync(F(name))||!fs.existsSync(source))continue;
+ const value=JSON.parse(fs.readFileSync(source,"utf8"));
+ const files=name==="branding.json"?[value.logo,value.intro]:Array.isArray(value)?value.map(item=>item.file):[];
+ for(const file of files.filter(Boolean)){
+  if(!/^[\w-]+\.(jpg|png|webp|mp4|webm|mov)$/.test(file))throw Error("Invalid seed media name");
+  const dest=path.join(UP,file);
+  if(!fs.existsSync(dest))fs.copyFileSync(path.join(seed,file),dest);
+ }
+ wr(name,value);
+}
 const log=(type,o={})=>fs.appendFileSync(F("audit.log"),JSON.stringify({t:new Date().toISOString(),type,...o})+"\n");
 // ---- users (scrypt + salt riêng, vai trò admin/staff)
 const hp=(p,s)=>crypto.scryptSync(String(p),s,32);
