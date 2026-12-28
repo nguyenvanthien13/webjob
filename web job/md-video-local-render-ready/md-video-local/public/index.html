@@ -1,144 +1,1805 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hoaky STUDIO | Bảng điều khiển</title>
-<meta name="description" content="Dịch vụ dựng video marketing: xem dự án, thư viện video, gói dịch vụ và đặt dịch vụ nhanh.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/md-ui.css"><script src="/brand.js"></script></head><body><script></script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 012-2h4l2 3h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 004 0"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M12 8c-2-4-6-3-5 0 .5 1 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1-3 1-5 0z"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3L8 9l4 12 4-12-2-6"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 11l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-15.5 6.2M3 12A9 9 0 0118.5 5.8"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 001 1h2l7 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></symbol><symbol id="i-pcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></symbol></svg><div id="intro" role="presentation"><video id="iv" muted playsinline preload="auto"></video><img id="ii" alt="Hoaky STUDIO"><button id="isk">Bỏ qua <svg class="ic"><use href="#i-right"/></svg></button></div>
-<div class="app"><aside class="sb" id="sb"><div class="lg"><img src="/assets/logo.webp" alt="Hoaky STUDIO" data-logo><span data-site-name="upper">HOAKY STUDIO</span></div>
-<nav id="nv"><a data-r="home"><svg class="ic"><use href="#i-home"/></svg> Trang chủ</a><a data-r="du-an"><svg class="ic"><use href="#i-folder"/></svg> Dự án</a><a data-r="goi-dich-vu"><svg class="ic"><use href="#i-box"/></svg> Gói dịch vụ</a><a data-r="cong-cu"><svg class="ic"><use href="#i-sparkles"/></svg> Công cụ sáng tạo</a><a data-r="thu-vien"><svg class="ic"><use href="#i-image"/></svg> Thư viện</a><a data-r="thanh-toan"><svg class="ic"><use href="#i-card"/></svg> Thanh toán</a><a data-r="cai-dat"><svg class="ic"><use href="#i-settings"/></svg> Cài đặt</a><a data-r="tro-giup"><svg class="ic"><use href="#i-help"/></svg> Trợ giúp</a><a href="/hub.html" class="hl"><svg class="ic"><use href="#i-layers"/></svg> Đơn hàng &amp; hỗ trợ</a></nav>
-<div class="up"><svg class="ic big"><use href="#i-gem"/></svg><b>Cần tư vấn gói?</b>Nhận báo giá riêng cho dự án của bạn.<br><br><button class="btn sm" data-q="">Nhận tư vấn →</button></div><small style="text-align:center"><a href="/landing.html">Trang giới thiệu</a> · © 2026 Hoaky STUDIO</small></aside>
-<div class="mn"><div class="ub" id="ub" hidden role="status"><span class="ub-i" id="ubi"></span><div class="ub-t"><b id="ubt"></b><small id="ubs"></small></div><div class="ub-th" id="ubth"></div><button class="btn sm" id="ubv" type="button">Xem ngay</button><button class="ub-x" id="ubx" type="button" aria-label="Đóng thông báo"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="tb"><button class="ib bm" id="bm" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button><label class="sr"><svg class="ic"><use href="#i-search"/></svg><input id="q" placeholder="Tìm dự án, video, gói dịch vụ…"><kbd>Ctrl + K</kbd></label>
-<div class="us"><div style="position:relative"><button class="ib" id="bl" aria-label="Thông báo"><svg class="ic"><use href="#i-bell"/></svg><i id="bc" hidden></i></button><div class="pop" id="pp"></div></div><button class="ib" id="th" aria-label="Chế độ tối"><svg class="ic"><use href="#i-moon"/></svg></button><div style="position:relative"><a id="me" tabindex="0" style="cursor:pointer"><span class="av"><svg class="ic"><use href="#i-user"/></svg></span><span>Đăng nhập</span></a><div class="pop" id="mp" style="width:220px"></div></div></div></div>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Hoaky STUDIO | Bảng điều khiển</title>
+    <meta
+      name="description"
+      content="Dịch vụ dựng video marketing: xem dự án, thư viện video, gói dịch vụ và đặt dịch vụ nhanh."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/md-ui.css" />
+    <script src="/brand.js"></script>
+  </head>
+  <body>
+    <script></script>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 11l9-8 9 8" />
+        <path d="M5 10v10h14V10" />
+        <path d="M10 20v-6h4v6" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3 6a2 2 0 012-2h4l2 3h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+      </symbol>
+      <symbol id="i-film" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M7 3v18M17 3v18M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" />
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+        <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+      </symbol>
+      <symbol id="i-image" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="M21 15l-5-5L5 21" />
+      </symbol>
+      <symbol id="i-card" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="M2 10h20" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+        <circle cx="16" cy="6" r="2" />
+        <circle cx="10" cy="12" r="2" />
+        <circle cx="18" cy="18" r="2" />
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9.5 9.5a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.3-4.3" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10 21a2 2 0 004 0" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"
+        />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21a8 8 0 0116 0" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" /></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+        <path d="M9 12l2 2 4-4" />
+      </symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24">
+        <path d="M4 14v-2a8 8 0 0116 0v2" />
+        <rect x="3" y="14" width="4" height="6" rx="1" />
+        <rect x="17" y="14" width="4" height="6" rx="1" />
+      </symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24">
+        <rect x="3" y="8" width="18" height="4" />
+        <path
+          d="M12 8v13M5 12v9h14v-9M12 8c-2-4-6-3-5 0 .5 1 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1-3 1-5 0z"
+        />
+      </symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24">
+        <path d="M6 3h12l4 6-10 12L2 9z" />
+        <path d="M2 9h20M10 3L8 9l4 12 4-12-2-6" />
+      </symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24">
+        <path d="M21 11l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path d="M3 7l9-4 9 4v10l-9 4-9-4z" />
+        <path d="M3 7l9 4 9-4M12 11v10" />
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24">
+        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+        <path d="M16 17l5-5-5-5M21 12H9" />
+      </symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24">
+        <circle cx="9" cy="20" r="1.5" />
+        <circle cx="18" cy="20" r="1.5" />
+        <path d="M2 3h3l2.5 12h11L21 7H6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12l3 3 5-6" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <rect x="7" y="2" width="10" height="20" rx="2" />
+        <path d="M11 18h2" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="M12 3l9 5-9 5-9-5z" />
+        <path d="M3 13l9 5 9-5" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="12" height="12" rx="2" />
+        <path d="M5 15V5a2 2 0 012-2h10" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 01-15.5 6.2M3 12A9 9 0 0118.5 5.8" />
+        <path d="M18.5 2v4h-4M5.5 22v-4h4" />
+      </symbol>
+      <symbol id="i-video" viewBox="0 0 24 24">
+        <rect x="2" y="6" width="14" height="12" rx="2" />
+        <path d="M16 10l6-3v10l-6-3z" />
+      </symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24">
+        <path d="M3 11v3a1 1 0 001 1h2l7 4V6L6 10H4a1 1 0 00-1 1z" />
+        <path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12" />
+      </symbol>
+      <symbol id="i-pcircle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M10 8.5l6 3.5-6 3.5z" />
+      </symbol>
+    </svg>
+    <div id="intro" role="presentation">
+      <video id="iv" muted playsinline preload="auto"></video>
+      <img id="ii" alt="Hoaky STUDIO" />
+      <button id="isk">
+        Bỏ qua
+        <svg class="ic"><use href="#i-right" /></svg>
+      </button>
+    </div>
+    <div class="app">
+      <aside class="sb" id="sb">
+        <div class="lg">
+          <img src="/assets/logo.webp" alt="Hoaky STUDIO" data-logo />
+          <span data-site-name="upper">HOAKY STUDIO</span>
+        </div>
+        <nav id="nv">
+          <a data-r="home">
+            <svg class="ic"><use href="#i-home" /></svg>
+            Trang chủ
+          </a>
+          <a data-r="du-an">
+            <svg class="ic"><use href="#i-folder" /></svg>
+            Dự án
+          </a>
+          <a data-r="goi-dich-vu">
+            <svg class="ic"><use href="#i-box" /></svg>
+            Gói dịch vụ
+          </a>
+          <a data-r="cong-cu">
+            <svg class="ic"><use href="#i-sparkles" /></svg>
+            Công cụ sáng tạo
+          </a>
+          <a data-r="thu-vien">
+            <svg class="ic"><use href="#i-image" /></svg>
+            Thư viện
+          </a>
+          <a data-r="thanh-toan">
+            <svg class="ic"><use href="#i-card" /></svg>
+            Thanh toán
+          </a>
+          <a data-r="cai-dat">
+            <svg class="ic"><use href="#i-settings" /></svg>
+            Cài đặt
+          </a>
+          <a data-r="tro-giup">
+            <svg class="ic"><use href="#i-help" /></svg>
+            Trợ giúp
+          </a>
+          <a href="/hub.html" class="hl">
+            <svg class="ic"><use href="#i-layers" /></svg>
+            Đơn hàng &amp; hỗ trợ
+          </a>
+        </nav>
+        <div class="up">
+          <svg class="ic big"><use href="#i-gem" /></svg>
+          <b>Cần tư vấn gói?</b>
+          Nhận báo giá riêng cho dự án của bạn.
+          <br />
+          <br />
+          <button class="btn sm" data-q="">Nhận tư vấn →</button>
+        </div>
+        <small style="text-align: center">
+          <a href="/landing.html">Trang giới thiệu</a>
+          · © 2026 Hoaky STUDIO
+        </small>
+      </aside>
+      <div class="mn">
+        <div class="ub" id="ub" hidden role="status">
+          <span class="ub-i" id="ubi"></span>
+          <div class="ub-t">
+            <b id="ubt"></b>
+            <small id="ubs"></small>
+          </div>
+          <div class="ub-th" id="ubth"></div>
+          <button class="btn sm" id="ubv" type="button">Xem ngay</button>
+          <button class="ub-x" id="ubx" type="button" aria-label="Đóng thông báo">
+            <svg class="ic"><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <div class="tb">
+          <button class="ib bm" id="bm" aria-label="Menu">
+            <svg class="ic"><use href="#i-menu" /></svg>
+          </button>
+          <label class="sr">
+            <svg class="ic"><use href="#i-search" /></svg>
+            <input id="q" placeholder="Tìm dự án, video, gói dịch vụ…" />
+            <kbd>Ctrl + K</kbd>
+          </label>
+          <div class="us">
+            <div style="position: relative">
+              <button class="ib" id="bl" aria-label="Thông báo">
+                <svg class="ic"><use href="#i-bell" /></svg>
+                <i id="bc" hidden></i>
+              </button>
+              <div class="pop" id="pp"></div>
+            </div>
+            <button class="ib" id="th" aria-label="Chế độ tối">
+              <svg class="ic"><use href="#i-moon" /></svg>
+            </button>
+            <div style="position: relative">
+              <a id="me" tabindex="0" style="cursor: pointer">
+                <span class="av">
+                  <svg class="ic"><use href="#i-user" /></svg>
+                </span>
+                <span>Đăng nhập</span>
+              </a>
+              <div class="pop" id="mp" style="width: 220px"></div>
+            </div>
+          </div>
+        </div>
 
-<section class="pg" id="p-home"><div class="g g1"><div class="cd hero"><div><h1>Biến ý tưởng<br>thành <em>video</em> đỉnh cao!</h1><p>Dễ dàng - Nhanh chóng - Chuyên nghiệp</p><button class="btn" data-q="">Bắt đầu ngay →</button></div><div class="hm" id="hm"></div></div>
-<div class="cd"><div class="hd"><h2>Thống kê nhanh</h2></div><div class="st" id="st"></div></div></div>
-<div class="g g2"><div style="display:grid;gap:16px"><div class="cd"><div class="hd"><h2>Danh mục nổi bật</h2><a data-r="goi-dich-vu">Xem tất cả →</a></div><div class="cat" id="cat"></div></div>
-<div class="cd"><div class="hd"><h2>Gói dịch vụ</h2><a data-r="goi-dich-vu">Xem tất cả →</a></div><div class="g g3" id="pks" style="margin:0"></div></div></div>
-<div style="display:grid;gap:16px;align-content:start"><div class="cd"><div class="hd"><h2>Dự án gần đây</h2><a data-r="du-an">Xem tất cả →</a></div><div id="rc"></div></div><div class="cd"><div class="hd"><h2>Hoạt động gần đây</h2></div><div id="ac"></div></div></div>
-<div style="display:grid;gap:16px;align-content:start"><div class="cd ai"><h2>Công cụ sáng tạo<br>hỗ trợ ý tưởng</h2><p class="mu">Tạo nhanh kịch bản video chỉ với vài lựa chọn.</p><div><button class="btn sm" data-r="cong-cu">Khám phá ngay →</button></div></div>
-<div class="cd"><div class="hd"><h2>Video nổi bật</h2><div class="ar"><button id="fp" aria-label="Trước"><svg class="ic"><use href="#i-left"/></svg></button><button id="fn" aria-label="Sau"><svg class="ic"><use href="#i-right"/></svg></button></div></div><div id="fv"></div></div></div></div>
-<div class="cd ft"><span><svg class="ic"><use href="#i-zap"/></svg> Dựng video siêu nhanh</span><span><svg class="ic"><use href="#i-shield"/></svg> Bảo mật tuyệt đối</span><span><svg class="ic"><use href="#i-headset"/></svg> Hỗ trợ 24/7</span><span><svg class="ic"><use href="#i-gift"/></svg> Ưu đãi hấp dẫn</span><button class="btn" data-q="">Bắt đầu ngay →</button></div></section>
+        <section class="pg" id="p-home">
+          <div class="g g1">
+            <div class="cd hero">
+              <div>
+                <h1>
+                  Biến ý tưởng
+                  <br />
+                  thành
+                  <em>video</em>
+                  đỉnh cao!
+                </h1>
+                <p>Dễ dàng - Nhanh chóng - Chuyên nghiệp</p>
+                <button class="btn" data-q="">Bắt đầu ngay →</button>
+              </div>
+              <div class="hm" id="hm"></div>
+            </div>
+            <div class="cd">
+              <div class="hd"><h2>Thống kê nhanh</h2></div>
+              <div class="st" id="st"></div>
+            </div>
+          </div>
+          <div class="g g2">
+            <div style="display: grid; gap: 16px">
+              <div class="cd">
+                <div class="hd">
+                  <h2>Danh mục nổi bật</h2>
+                  <a data-r="goi-dich-vu">Xem tất cả →</a>
+                </div>
+                <div class="cat" id="cat"></div>
+              </div>
+              <div class="cd">
+                <div class="hd">
+                  <h2>Gói dịch vụ</h2>
+                  <a data-r="goi-dich-vu">Xem tất cả →</a>
+                </div>
+                <div class="g g3" id="pks" style="margin: 0"></div>
+              </div>
+            </div>
+            <div style="display: grid; gap: 16px; align-content: start">
+              <div class="cd">
+                <div class="hd">
+                  <h2>Dự án gần đây</h2>
+                  <a data-r="du-an">Xem tất cả →</a>
+                </div>
+                <div id="rc"></div>
+              </div>
+              <div class="cd">
+                <div class="hd"><h2>Hoạt động gần đây</h2></div>
+                <div id="ac"></div>
+              </div>
+            </div>
+            <div style="display: grid; gap: 16px; align-content: start">
+              <div class="cd ai">
+                <h2>
+                  Công cụ sáng tạo
+                  <br />
+                  hỗ trợ ý tưởng
+                </h2>
+                <p class="mu">Tạo nhanh kịch bản video chỉ với vài lựa chọn.</p>
+                <div><button class="btn sm" data-r="cong-cu">Khám phá ngay →</button></div>
+              </div>
+              <div class="cd">
+                <div class="hd">
+                  <h2>Video nổi bật</h2>
+                  <div class="ar">
+                    <button id="fp" aria-label="Trước">
+                      <svg class="ic"><use href="#i-left" /></svg>
+                    </button>
+                    <button id="fn" aria-label="Sau">
+                      <svg class="ic"><use href="#i-right" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <div id="fv"></div>
+              </div>
+            </div>
+          </div>
+          <div class="cd ft">
+            <span>
+              <svg class="ic"><use href="#i-zap" /></svg>
+              Dựng video siêu nhanh
+            </span>
+            <span>
+              <svg class="ic"><use href="#i-shield" /></svg>
+              Bảo mật tuyệt đối
+            </span>
+            <span>
+              <svg class="ic"><use href="#i-headset" /></svg>
+              Hỗ trợ 24/7
+            </span>
+            <span>
+              <svg class="ic"><use href="#i-gift" /></svg>
+              Ưu đãi hấp dẫn
+            </span>
+            <button class="btn" data-q="">Bắt đầu ngay →</button>
+          </div>
+        </section>
 
-<section class="pg" id="p-du-an"><div class="hd"><h2>Dự án đã thực hiện</h2></div><div class="gal" id="g-da"></div></section>
-<section class="pg" id="p-thu-vien"><div class="hd"><h2>Thư viện</h2><small id="lc"></small></div><div class="lbar"><div class="tabs" id="tb"><button data-f="" class="on">Tất cả</button><button data-f="video">Video</button><button data-f="image">Hình ảnh</button></div><select id="lp" aria-label="Lọc theo gói"></select><select id="ls" aria-label="Sắp xếp"><option value="n">Mới nhất</option><option value="o">Cũ nhất</option><option value="t">Tên A → Z</option></select><span class="sp"></span><button class="btn o sm" id="lr" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Làm mới</button></div><div class="gal" id="g-tv"><p class="mu">Đang tải thư viện…</p></div></section>
-<section class="pg" id="p-goi-dich-vu"><div class="hd"><h2>Gói dịch vụ</h2><small>Chọn gói phù hợp rồi gửi yêu cầu tại trang đặt dịch vụ</small></div><div id="pkl" style="display:grid;gap:16px"></div></section>
-<section class="pg" id="p-cong-cu"><div class="hd"><div><h2>Công cụ sáng tạo kịch bản</h2><small>Chọn vài thông tin, nhận ngay kịch bản phân cảnh, caption, hashtag và checklist quay. Chạy ngay trên máy bạn, không dùng AI bên ngoài.</small></div></div>
-<div class="sct"><form class="cd scf" id="sf" autocomplete="off"><h3>Thông tin video</h3>
-<label for="t1">Ngành / thương hiệu</label><input id="t1" placeholder="VD: tiệm nail, spa, quán cà phê" maxlength="80">
-<label for="t4">Ưu đãi / sản phẩm nổi bật (không bắt buộc)</label><input id="t4" placeholder="VD: giảm 30% combo chăm sóc da" maxlength="100">
-<div class="r2"><div><label for="t2">Nền tảng</label><select id="t2"></select></div><div><label for="t7">Thời lượng</label><select id="t7"></select></div></div>
-<label for="t3">Mục tiêu</label><select id="t3"></select>
-<div class="r2"><div><label for="t6">Phong cách</label><select id="t6"></select></div><div><label for="t5">Đối tượng</label><select id="t5"></select></div></div>
-<button class="btn sf-go" id="tg" type="submit">Tạo kịch bản</button></form>
-<div class="cd" id="to"><div class="sc-empty"><svg class="ic big"><use href="#i-sparkles"/></svg><b>Kịch bản của bạn sẽ hiện ở đây</b><p class="mu">Gồm 3 gợi ý hook, bảng phân cảnh theo thời gian, caption, hashtag, lời kêu gọi, gợi ý nhạc và checklist chuẩn bị quay.</p></div></div></div></section>
-<section class="pg" id="p-thanh-toan"><div class="hd"><h2>Đơn hàng &amp; thanh toán</h2></div><div class="cd" style="margin-bottom:16px"><h3>Đơn của tôi</h3><div id="mol"></div></div><div class="g g1"><form class="cd" id="tf"><h3>Theo dõi đơn hàng</h3><label>Mã yêu cầu</label><input name="code" placeholder="MD-2026-0001"><label>Số điện thoại đã đăng ký</label><input name="phone"><br><br><button class="btn">Kiểm tra →</button><div id="tr" style="margin-top:12px"></div></form><div class="cd"><h3>Chính sách</h3><p id="pol" class="mu"></p><a class="btn o sm" href="/order.html">Đặt dịch vụ chi tiết</a></div></div></section>
-<section class="pg" id="p-cai-dat"><div class="hd"><h2>Cài đặt</h2></div><div class="cd"><div class="hd"><span>Giao diện tối</span><button class="btn o sm" id="th2">Bật / tắt</button></div><div class="hd"><span>Quản trị</span><a href="/admin.html">Mở trang quản trị →</a></div></div></section>
-<section class="pg" id="p-tro-giup"><div class="hd"><h2>Trợ giúp</h2></div><div class="g g1"><div><details><summary>Tôi cần gửi gì để bắt đầu?</summary><p class="mu">Video gốc, logo, nhạc hoặc phong cách mong muốn và nền tảng đăng.</p></details><details><summary>Bao lâu nhận được video?</summary><p class="mu">Thường 2 đến 5 ngày tuỳ gói và độ dài video.</p></details><details><summary>Được sửa mấy lần?</summary><p class="mu">Mỗi gói được sửa 2 lần. Sửa thêm sẽ báo giá riêng.</p></details></div><div class="cd"><h3>Liên hệ</h3><p><a href="https://zalo.me/0344196632">Zalo: 0344 196 632</a><br><a href="https://www.facebook.com/oanngocduy.591940">Facebook: Đoàn Ngọc Duy</a><br><a href="tel:+84344196632">Gọi: +84 344 196 632</a></p></div></div></section>
-</div></div>
+        <section class="pg" id="p-du-an">
+          <div class="hd"><h2>Dự án đã thực hiện</h2></div>
+          <div class="gal" id="g-da"></div>
+        </section>
+        <section class="pg" id="p-thu-vien">
+          <div class="hd">
+            <h2>Thư viện</h2>
+            <small id="lc"></small>
+          </div>
+          <div class="lbar">
+            <div class="tabs" id="tb">
+              <button data-f="" class="on">Tất cả</button>
+              <button data-f="video">Video</button>
+              <button data-f="image">Hình ảnh</button>
+            </div>
+            <select id="lp" aria-label="Lọc theo gói"></select>
+            <select id="ls" aria-label="Sắp xếp">
+              <option value="n">Mới nhất</option>
+              <option value="o">Cũ nhất</option>
+              <option value="t">Tên A → Z</option>
+            </select>
+            <span class="sp"></span>
+            <button class="btn o sm" id="lr" type="button">
+              <svg class="ic"><use href="#i-refresh" /></svg>
+              Làm mới
+            </button>
+          </div>
+          <div class="gal" id="g-tv"><p class="mu">Đang tải thư viện…</p></div>
+        </section>
+        <section class="pg" id="p-goi-dich-vu">
+          <div class="hd">
+            <h2>Gói dịch vụ</h2>
+            <small>Chọn gói phù hợp rồi gửi yêu cầu tại trang đặt dịch vụ</small>
+          </div>
+          <div id="pkl" style="display: grid; gap: 16px"></div>
+        </section>
+        <section class="pg" id="p-cong-cu">
+          <div class="hd">
+            <div>
+              <h2>Công cụ sáng tạo kịch bản</h2>
+              <small>
+                Chọn vài thông tin, nhận ngay kịch bản phân cảnh, caption, hashtag và
+                checklist quay. Chạy ngay trên máy bạn, không dùng AI bên ngoài.
+              </small>
+            </div>
+          </div>
+          <div class="sct">
+            <form class="cd scf" id="sf" autocomplete="off">
+              <h3>Thông tin video</h3>
+              <label for="t1">Ngành / thương hiệu</label>
+              <input id="t1" placeholder="VD: tiệm nail, spa, quán cà phê" maxlength="80" />
+              <label for="t4">Ưu đãi / sản phẩm nổi bật (không bắt buộc)</label>
+              <input id="t4" placeholder="VD: giảm 30% combo chăm sóc da" maxlength="100" />
+              <div class="r2">
+                <div>
+                  <label for="t2">Nền tảng</label>
+                  <select id="t2"></select>
+                </div>
+                <div>
+                  <label for="t7">Thời lượng</label>
+                  <select id="t7"></select>
+                </div>
+              </div>
+              <label for="t3">Mục tiêu</label>
+              <select id="t3"></select>
+              <div class="r2">
+                <div>
+                  <label for="t6">Phong cách</label>
+                  <select id="t6"></select>
+                </div>
+                <div>
+                  <label for="t5">Đối tượng</label>
+                  <select id="t5"></select>
+                </div>
+              </div>
+              <button class="btn sf-go" id="tg" type="submit">Tạo kịch bản</button>
+            </form>
+            <div class="cd" id="to">
+              <div class="sc-empty">
+                <svg class="ic big"><use href="#i-sparkles" /></svg>
+                <b>Kịch bản của bạn sẽ hiện ở đây</b>
+                <p class="mu">
+                  Gồm 3 gợi ý hook, bảng phân cảnh theo thời gian, caption, hashtag, lời kêu
+                  gọi, gợi ý nhạc và checklist chuẩn bị quay.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="pg" id="p-thanh-toan">
+          <div class="hd"><h2>Đơn hàng &amp; thanh toán</h2></div>
+          <div class="cd" style="margin-bottom: 16px">
+            <h3>Đơn của tôi</h3>
+            <div id="mol"></div>
+          </div>
+          <div class="g g1">
+            <form class="cd" id="tf">
+              <h3>Theo dõi đơn hàng</h3>
+              <label>Mã yêu cầu</label>
+              <input name="code" placeholder="MD-2026-0001" />
+              <label>Số điện thoại đã đăng ký</label>
+              <input name="phone" />
+              <br />
+              <br />
+              <button class="btn">Kiểm tra →</button>
+              <div id="tr" style="margin-top: 12px"></div>
+            </form>
+            <div class="cd">
+              <h3>Chính sách</h3>
+              <p id="pol" class="mu"></p>
+              <a class="btn o sm" href="/order.html">Đặt dịch vụ chi tiết</a>
+            </div>
+          </div>
+        </section>
+        <section class="pg" id="p-cai-dat">
+          <div class="hd"><h2>Cài đặt</h2></div>
+          <div class="cd">
+            <div class="hd">
+              <span>Giao diện tối</span>
+              <button class="btn o sm" id="th2">Bật / tắt</button>
+            </div>
+            <div class="hd">
+              <span>Quản trị</span>
+              <a href="/admin.html">Mở trang quản trị →</a>
+            </div>
+          </div>
+        </section>
+        <section class="pg" id="p-tro-giup">
+          <div class="hd"><h2>Trợ giúp</h2></div>
+          <div class="g g1">
+            <div>
+              <details>
+                <summary>Tôi cần gửi gì để bắt đầu?</summary>
+                <p class="mu">
+                  Video gốc, logo, nhạc hoặc phong cách mong muốn và nền tảng đăng.
+                </p>
+              </details>
+              <details>
+                <summary>Bao lâu nhận được video?</summary>
+                <p class="mu">Thường 2 đến 5 ngày tuỳ gói và độ dài video.</p>
+              </details>
+              <details>
+                <summary>Được sửa mấy lần?</summary>
+                <p class="mu">Mỗi gói được sửa 2 lần. Sửa thêm sẽ báo giá riêng.</p>
+              </details>
+            </div>
+            <div class="cd">
+              <h3>Liên hệ</h3>
+              <p>
+                <a href="https://zalo.me/0344196632">Zalo: 0344 196 632</a>
+                <br />
+                <a href="https://www.facebook.com/oanngocduy.591940">
+                  Facebook: Đoàn Ngọc Duy
+                </a>
+                <br />
+                <a href="tel:+84344196632">Gọi: +84 344 196 632</a>
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
 
-<div class="mo" id="au"><div class="mb"><button class="x" data-x aria-label="Đóng"><svg class="ic"><use href="#i-x"/></svg></button><div class="tabs" id="at"><button data-a="login" class="on">Đăng nhập</button><button data-a="reg">Đăng ký</button></div>
-<div id="a-login"><label>Tên đăng nhập</label><input id="l1" autocomplete="username"><label>Mật khẩu</label><input id="l2" type="password" autocomplete="current-password"><p class="er" id="le"></p><button class="btn" id="lb">Đăng nhập</button></div>
-<div id="a-reg" hidden><label>Tên đăng nhập *</label><input id="r1" autocomplete="username"><label>Họ tên *</label><input id="r2" autocomplete="name"><label>Số điện thoại</label><input id="r3" inputmode="tel" autocomplete="tel"><label>Email</label><input id="r4" type="email" autocomplete="email"><label>Mật khẩu * (≥10 ký tự, gồm chữ và số)</label><input id="r5" type="password" autocomplete="new-password"><p class="er" id="re"></p><button class="btn" id="rb">Tạo tài khoản</button></div></div></div>
-<div class="mo" id="pv"><div class="mb w"><button class="x" data-x aria-label="Đóng"><svg class="ic"><use href="#i-x"/></svg></button><div id="pvc"></div></div></div>
-<script src="/packages.js"></script><script src="/script-tool.js"></script>
-<script>
-var ic=function(n,c){return'<svg class="ic'+(c?" "+c:"")+'"><use href="#i-'+n+'"/></svg>'},$=function(i){return document.getElementById(i)},E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})},J=function(u){return fetch(u).then(function(r){return r.ok?r.json():Promise.reject()})};
-var P=window.MD_PACKAGES||[];
-var PR=[],HM=[],ALL=[],NEWIDS={},ACT=[],ST={},FV=0,ROUTES=["home","du-an","goi-dich-vu","cong-cu","thu-vien","thanh-toan","cai-dat","tro-giup"];
-function ago(t){var m=Math.max(1,(Date.now()-t)/6e4|0);return m<60?m+" phút trước":m<1440?(m/60|0)+" giờ trước":(m/1440|0)+" ngày trước"}
-function med(x,c){var s="/media/"+encodeURIComponent(x.file);return x.type==="video"?'<video src="'+s+'#t=0.5" preload="metadata" muted playsinline></video>':'<img src="'+s+'" alt="'+E(x.title)+'" loading="lazy">'}
-function prev(id){var x=ALL.filter(function(v){return v.id===id})[0];if(!x)return;var s="/media/"+encodeURIComponent(x.file);$("pvc").innerHTML=(x.type==="video"?'<video src="'+s+'" controls autoplay playsinline></video>':'<img class="big" src="'+s+'" alt="">')+'<h3 style="margin:10px 4px 2px">'+E(x.title)+'</h3><p class="mu" style="margin:0 4px">'+E(x.description)+'</p>';$("pv").classList.add("on")}
-function closeAll(){document.querySelectorAll(".mo").forEach(function(m){m.classList.remove("on")});$("pvc").innerHTML=""}
-function gal(el,a,empty){el.innerHTML=a.length?a.map(function(x){var v=x.type==="video",k=P[x.pkg],tag=x.hero?"Trang chủ":k?k.n:"";return'<figure data-v="'+x.id+'"><div class="mw">'+med(x)+'<span class="bg">'+(v?"Video":"Hình ảnh")+"</span>"+(NEWIDS[x.id]?'<span class="nw">Mới</span>':"")+(v?'<span class="po">'+ic("play","f")+"</span>":"")+"</div><figcaption>"+E(x.title)+"<small>"+(tag?E(tag)+" · ":"")+ago(x.createdAt)+"</small></figcaption></figure>"}).join(""):'<p class="mu empty">'+(empty||"Không tìm thấy nội dung phù hợp.")+"</p>"}
-function lib(){var f=(document.querySelector("#tb .on")||{dataset:{}}).dataset.f||"",p=$("lp").value,k=$("q").value.trim().toLowerCase(),o=$("ls").value,r=ALL.filter(function(x){return(!f||x.type===f)&&(p===""||String(x.pkg)===p)&&(!k||(x.title+" "+(x.description||"")).toLowerCase().indexOf(k)>-1)});r.sort(function(a,b){return o==="o"?a.createdAt-b.createdAt:o==="t"?String(a.title).localeCompare(b.title,"vi"):b.createdAt-a.createdAt});$("lc").textContent=r.length+" / "+ALL.length+" mục";gal($("g-tv"),r,ALL.length?"Không có mục nào khớp bộ lọc hiện tại.":"Thư viện chưa có nội dung. Video và ảnh quản trị viên đăng lên sẽ xuất hiện tại đây.")}
-function route(){var r=location.hash.slice(1);if(r==="mau-video"){r="goi-dich-vu";history.replaceState(null,"","#goi-dich-vu")}if(ROUTES.indexOf(r)<0)r="home";document.querySelectorAll(".pg").forEach(function(p){p.classList.toggle("on",p.id==="p-"+r)});document.querySelectorAll("#nv a").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});$("sb").classList.remove("on");window.scrollTo(0,0);if(DATA_READY&&{"thu-vien":1,"du-an":1,"goi-dich-vu":1,home:1}[r])refresh()}
-document.addEventListener("click",function(e){var t=e.target,r=t.closest("[data-r]"),q=t.closest("[data-q]"),v=t.closest("[data-v]");if(r){location.hash=r.dataset.r}if(q)goOrder(q.dataset.q);if(v)prev(v.dataset.v);if(t.closest("[data-x]")||t===$("pv")||t===$("au"))closeAll();if(!t.closest("#pp,#bl"))$("pp").classList.remove("on")});
-window.addEventListener("hashchange",route);
-document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("q").focus()}if(e.key==="Escape")closeAll()});
-$("bm").onclick=function(){$("sb").classList.toggle("on")};
-$("q").oninput=function(){if($("q").value.trim()&&location.hash!=="#thu-vien")location.hash="thu-vien";lib()};
-$("tb").onclick=function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tb button").forEach(function(x){x.classList.toggle("on",x===b)});lib()};
-function theme(t){document.documentElement.dataset.theme=t;$("th").innerHTML=ic(t==="dark"?"sun":"moon");try{localStorage.setItem("md-theme",t)}catch(e){}}
-function tg(){theme(document.documentElement.dataset.theme==="dark"?"light":"dark")}$("th").onclick=tg;$("th2").onclick=tg;
-try{theme(localStorage.getItem("md-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))}catch(e){theme("light")}
-function home(){updbar();var n=function(v){return v>=1e3?(v/1e3).toFixed(1)+"K":v};
-$("st").innerHTML=[["Tổng video",ST.videos||0,"Đã đăng trên website"],["Đơn hàng",ST.orders||0,(ST.done||0)+" đã bàn giao"],["Lượt truy cập",n(ST.visits||0),"Hôm nay +"+(ST.today||0)],["Video & ảnh",ST.media||0,"Trong thư viện"]].map(function(s){return"<div><span>"+s[0]+"</span><b>"+s[1]+"</b><small>"+s[2]+"</small></div>"}).join("");
-$("cat").innerHTML=P.map(function(p,i){return'<a data-r="goi-dich-vu">'+ic(p.i)+p.n+"<small>"+p.t.split(" · ")[0]+"</small></a>"}).join("")+'<a data-q="">'+ic("sparkles")+'Tùy chỉnh<small>Báo giá riêng</small></a>';
-$("pks").innerHTML=P.map(function(p,i){return'<div class="pk'+(i==1?" hot":"")+'">'+(i==1?'<span class="bd">Phổ biến</span>':"")+"<h3>"+p.n+'</h3><div class="pp">'+p.price.replace("Từ ","")+"</div><ul>"+p.f.slice(0,2).map(function(l){return"<li>"+l+"</li>"}).join("")+'</ul><button class="btn sm'+(i==1?"":" o")+'" data-q="'+i+'">'+(i==1?"Đăng ký ngay":"Chọn gói")+"</button></div>"}).join("");
-$("rc").innerHTML=PR.slice(0,3).map(function(x){return'<div class="pj">'+(x.type==="video"?'<video class="th" src="/media/'+encodeURIComponent(x.file)+'#t=0.5" preload="metadata" muted></video>':'<img class="th" src="/media/'+encodeURIComponent(x.file)+'" alt="">')+"<div><b>"+E(x.title)+"</b><small>Cập nhật "+ago(x.createdAt)+'</small></div><button class="pl" data-v="'+x.id+'" aria-label="Xem">'+ic("play","f")+'</button></div>'}).join("")||'<p class="mu">Chưa có dự án.</p>';
-$("ac").innerHTML=ACT.slice(0,4).map(function(a){return'<div class="ac"><span>'+ic(actIc(a))+"</span><div>"+E(a.x)+"<small style='display:block'>"+ago(Date.parse(a.t))+"</small></div></div>"}).join("")||'<p class="mu">Chưa có hoạt động.</p>';
-fv();gal($("g-da"),PR.filter(function(x){return x.type==="video"}).concat(PR.filter(function(x){return x.type!=="video"})));lib();
-$("pkl").innerHTML=P.map(function(p,i){var a=PR.filter(function(x){return x.pkg===i});return'<div class="cd"><div class="hd"><div><h3>'+ic(p.i)+" "+p.n+"</h3><small>"+p.t+"</small></div><b>"+p.price+"</b></div><ul class='mu'>"+p.f.map(function(l){return"<li>"+l+"</li>"}).join("")+'</ul><button class="btn sm" data-q="'+i+'">Nhận tư vấn</button><div class="gal" style="margin-top:14px" id="rf'+i+'"></div></div>'}).join("");P.forEach(function(p,i){gal($("rf"+i),PR.filter(function(x){return x.pkg===i}))});
-notif()}
-function fv(){var a=PR.filter(function(x){return x.type==="video"});if(!a.length)a=PR;var x=a[(FV%a.length+a.length)%a.length];$("fv").innerHTML=x?'<div class="fv" data-v="'+x.id+'" style="cursor:pointer">'+med(x)+'</div><b style="display:block;margin-top:8px">'+E(x.title)+"</b>":'<p class="mu">Chưa có video nổi bật.</p>'}
-$("fp").onclick=function(){FV--;fv()};$("fn").onclick=function(){FV++;fv()};
-function actIc(a){return a.k==="media"?(a.type==="video"?"video":a.type==="image"?"image":"megaphone"):({order:"cart",done:"check"}[a.k]||"sparkles")}
-function notif(){var seen=0;try{seen=+(localStorage.getItem("md-seen")||0)}catch(e){}var c=ACT.filter(function(a){return Date.parse(a.t)>seen}).length;$("bc").hidden=!c;$("bc").textContent=c;
-$("pp").innerHTML='<div class="pp-h"><b>Thông báo</b><small>'+(c?c+" mới":"Đã xem hết")+"</small></div>"+(ACT.length?ACT.map(function(a){var x=a.id?ALL.filter(function(v){return v.id===a.id})[0]:null;return'<div class="ac'+(Date.parse(a.t)>seen?" nw":"")+'"'+(x?' data-v="'+E(x.id)+'" style="cursor:pointer"':"")+"><span>"+ic(actIc(a))+"</span><div>"+E(a.x)+"<small style='display:block'>"+ago(Date.parse(a.t))+"</small></div>"+(x?'<span class="ac-th">'+med(x)+"</span>":"")+"</div>"}).join(""):'<p class="mu" style="padding:8px">Không có thông báo mới.</p>')}
-function ubSeen(v){try{if(v===undefined)return +(localStorage.getItem("md-ub-seen")||0);localStorage.setItem("md-ub-seen",v)}catch(e){return 0}}
-function updbar(){var seen=ubSeen(),now=Date.now(),n=ALL.filter(function(x){return x.createdAt>seen&&now-x.createdAt<6048e5}).sort(function(a,b){return b.createdAt-a.createdAt});n.forEach(function(x){NEWIDS[x.id]=1});
-var bar=$("ub");bar.hidden=!n.length;if(!n.length)return;var v=n.filter(function(x){return x.type==="video"}).length,im=n.length-v,top=n[0];
-$("ubi").innerHTML=ic(v&&im?"megaphone":v?"video":"image");
-$("ubt").textContent=n.length===1?(top.type==="video"?"Video mới vừa được đăng: ":"Ảnh mới vừa được đăng: ")+top.title:n.length+" nội dung mới vừa được cập nhật";
-$("ubs").textContent=[v?v+" video":"",im?im+" ảnh":""].filter(Boolean).join(" · ")+" · "+ago(top.createdAt);
-$("ubth").innerHTML=n.slice(0,3).map(function(x){return'<span class="ub-ti">'+med(x)+"</span>"}).join("");
-bar.dataset.t=top.createdAt;bar.dataset.first=top.id}
-$("ubv").onclick=function(){ubSeen(+$("ub").dataset.t);$("ub").hidden=true;if(location.hash==="#thu-vien")lib();else location.hash="thu-vien"};
-$("ubx").onclick=function(){ubSeen(+$("ub").dataset.t);$("ub").hidden=true};
-$("bl").onclick=function(){$("pp").classList.toggle("on");$("bc").hidden=true;try{localStorage.setItem("md-seen",Date.now())}catch(e){}};
-var SVG='<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#d9d4ff"/><rect x="40" y="30" width="220" height="125" rx="10" fill="#26294f"/><rect x="50" y="40" width="130" height="75" rx="6" fill="#8e7bff"/><path d="M100 60l30 17-30 17z" fill="#fff"/><rect x="190" y="40" width="60" height="75" rx="6" fill="#3a3e75"/><rect x="50" y="122" width="200" height="22" rx="5" fill="#3a3e75"/><rect x="56" y="128" width="60" height="10" rx="3" fill="#8bcbff"/><rect x="124" y="128" width="80" height="10" rx="3" fill="#f4a8d8"/><rect x="20" y="158" width="260" height="10" rx="5" fill="#b9b2ff"/></svg>';
-$("hm").innerHTML=SVG;var HI=null,HSIG="";
-function hero(){var sig=HM.map(function(h){return h.id}).join();if(sig===HSIG)return;HSIG=sig;clearInterval(HI);if(!HM.length){$("hm").innerHTML=SVG;return}var i=0;function sh(){var x=HM[i%HM.length];$("hm").innerHTML=x.type==="video"?'<video src="/media/'+encodeURIComponent(x.file)+'" autoplay muted loop playsinline></video>':'<img src="/media/'+encodeURIComponent(x.file)+'" alt="">';i++}sh();if(HM.length>1)HI=setInterval(sh,6e3)}
-var ME=null,CS="",SL={new:"Mới tiếp nhận",consulting:"Đang tư vấn",doing:"Đang thực hiện",revising:"Chờ chỉnh sửa",done:"Hoàn thành"};
-function post(u,b){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json","x-csrf":CS},body:JSON.stringify(b||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw Error(j.error||"Có lỗi xảy ra");return j})})}
-function mine(){var b=$("mol");if(!ME){b.innerHTML='<p class="mu">Đăng nhập để xem các đơn hàng của bạn.</p><button class="btn sm" data-a="login">Đăng nhập / Đăng ký</button>';return}
-J("/api/my-leads").then(function(a){b.innerHTML=a.length?a.map(function(l){return'<div class="ac"><div><b>'+E(l.code)+"</b> · "+E(l.pkg||"Tùy chỉnh")+' · <span class="ok">'+(SL[l.status]||"")+"</span><small style='display:block'>"+new Date(l.createdAt).toLocaleString("vi-VN")+"</small></div></div>"}).join(""):'<p class="mu">Bạn chưa có đơn nào.</p>'}).catch(function(){b.innerHTML=""})}
-function me(){return J("/api/me").catch(function(){return{}}).then(function(m){ME=m.logged?m:null;CS=m.csrf||"";$("me").innerHTML=ME?'<span class="av">'+E((ME.name||ME.u)[0].toUpperCase())+"</span><span>"+E(ME.name||ME.u)+"</span>":'<span class="av">'+ic("user")+"</span><span>Đăng nhập</span>";
-$("mp").innerHTML=ME?'<div class="mi" data-r="thanh-toan">'+ic("box")+' Đơn của tôi</div>'+(ME.admin?'<div class="mi" data-h="/admin.html">'+ic("monitor")+' Trang quản trị ('+E(ME.role)+")</div>":"")+'<div class="mi" id="lo">'+ic("logout")+' Đăng xuất</div>':"";mine()})}
-function openA(t){var l=t!=="reg";$("a-login").hidden=!l;$("a-reg").hidden=l;document.querySelectorAll("#at button").forEach(function(b){b.classList.toggle("on",(b.dataset.a==="login")===l)});$("le").textContent=$("re").textContent="";$("au").classList.add("on");setTimeout(function(){$(l?"l1":"r1").focus()},50)}
-document.addEventListener("click",function(e){var a=e.target.closest("[data-a]");if(a)openA(a.dataset.a);if(!e.target.closest("#mp,#me"))$("mp").classList.remove("on")});
-$("me").onclick=function(){if(ME)$("mp").classList.toggle("on");else openA("login")};
-$("mp").onclick=function(e){var t=e.target.closest(".mi");if(!t)return;$("mp").classList.remove("on");if(t.id==="lo")post("/api/logout").then(me);else if(t.dataset.h)location.href=t.dataset.h};
-$("lb").onclick=function(){$("le").textContent="";post("/api/login",{username:$("l1").value.trim(),password:$("l2").value}).then(function(j){$("l2").value="";closeAll();return me()}).catch(function(e){$("le").textContent=e.message})};
-$("rb").onclick=function(){var p=$("r5").value;$("re").textContent="";if(p.length<10||!/\d/.test(p)||!/[a-zA-Z]/.test(p)){$("re").textContent="Mật khẩu tối thiểu 10 ký tự, gồm chữ và số.";return}
-post("/api/register",{u:$("r1").value.trim(),name:$("r2").value.trim(),phone:$("r3").value.trim(),email:$("r4").value.trim(),pw:p}).then(function(){$("r5").value="";closeAll();return me()}).catch(function(e){$("re").textContent=e.message})};
-["l1","l2"].forEach(function(i){$(i).onkeydown=function(e){if(e.key==="Enter")$("lb").click()}});
-me();
-J("/api/content").then(function(c){$("pol").textContent="Chỉnh sửa: "+c.policy.revision+" Thanh toán: "+c.policy.payment}).catch(function(){});
-var DATA_READY=false,LASTLOAD=0,LOADING=null,LF=false;
-function toAll(){ALL=PR.concat(HM.map(function(h){return{id:"h"+h.id,title:h.type==="video"?"Video trình chiếu trang chủ":"Ảnh trình chiếu trang chủ",description:"",pkg:null,type:h.type,file:h.file,createdAt:h.createdAt,hero:true}}))}
-function load(first){if(LOADING)return LOADING;LOADING=Promise.all([J("/api/public-stats"+(first?"?count=1":"")).catch(function(){return null}),J("/api/products").catch(function(){return null}),J("/api/hero-media").catch(function(){return null}),J("/api/activity").catch(function(){return null})]).then(function(r){if(r[0])ST=r[0];LF=r[1]===null;if(r[1])PR=r[1];if(r[2])HM=r[2];if(r[3])ACT=r[3];toAll();hero();DATA_READY=true;LASTLOAD=Date.now();home()}).then(function(){LOADING=null},function(){LOADING=null});return LOADING}
-function refresh(){if(Date.now()-LASTLOAD>8000)load(false)}
-document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});setInterval(function(){if(!document.hidden)load(false)},6e4);
-$("lr").onclick=function(){var b=$("lr");b.disabled=true;LASTLOAD=0;load(false).then(function(){b.disabled=false})};
-load(true);
-$("lp").innerHTML='<option value="">Mọi gói dịch vụ</option>'+P.map(function(p,i){return'<option value="'+i+'">'+E(p.n)+"</option>"}).join("");$("lp").onchange=$("ls").onchange=lib;
-function goOrder(k,note){var u="/order.html",q=[];if(k!==""&&k!=null&&P[+k])q.push("pkg="+encodeURIComponent(P[+k].n));if(note)q.push("note="+encodeURIComponent(String(note).slice(0,1500)));location.href=u+(q.length?"?"+q.join("&"):"")}
-var SCR=null,SCO=null;
-(function(){var S=window.MDScript;if(!S)return;function fillSel(id,items,def){$(id).innerHTML=items.map(function(i){return'<option value="'+E(i[0])+'"'+(i[0]===def?" selected":"")+">"+E(i[1])+"</option>"}).join("")}
-fillSel("t2",S.PLATFORMS.map(function(n){return[n,n]}),"TikTok");fillSel("t7",Object.keys(S.DUR).map(function(k){return[k,S.DUR[k].l]}),"30");
-fillSel("t3",Object.keys(S.GOALS).map(function(k){return[k,S.GOALS[k].l]}),"brand");fillSel("t6",Object.keys(S.STYLES).map(function(k){return[k,S.STYLES[k].l]}),"fun");
-fillSel("t5",[["all","Mọi đối tượng"],["young","Giới trẻ 18–25"],["office","Dân văn phòng"],["parent","Phụ huynh"],["owner","Chủ doanh nghiệp nhỏ"]],"all");
-function gen(scroll){SCO={brand:$("t1").value,offer:$("t4").value,platform:$("t2").value,dur:$("t7").value,goal:$("t3").value,style:$("t6").value,aud:$("t5").value};SCR=S.make(SCO);
-$("to").innerHTML='<div class="sc-bar"><button class="btn o sm" type="button" id="sre">'+ic("refresh")+' Tạo lại</button><button class="btn o sm" type="button" id="scp">'+ic("copy")+' Sao chép</button><button class="btn sm" type="button" id="sor">Nhờ Hoaky dựng video này →</button><span class="mu" id="smsg" role="status"></span></div>'+S.html(SCR);
-if(scroll&&window.matchMedia("(max-width:1100px)").matches)$("to").scrollIntoView({behavior:"smooth",block:"start"})}
-$("sf").onsubmit=function(e){e.preventDefault();gen(true)};
-$("to").onclick=function(e){var b=e.target.closest("button");if(!b||!SCR)return;
-if(b.id==="sre")gen(false);
-if(b.id==="scp"){var t=S.text(SCR),done=function(){$("smsg").textContent="Đã sao chép kịch bản."};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){$("smsg").textContent="Không sao chép được, hãy chọn và sao chép thủ công."});else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(x){$("smsg").textContent="Không sao chép được."}ta.remove()}}
-if(b.id==="sor")goOrder("","Kịch bản đã tạo từ công cụ Hoaky.\n"+SCR.note+"\nMong Hoaky dựng video theo kịch bản này.")}})();
-$("tf").onsubmit=async function(e){e.preventDefault();var o=$("tr"),S={new:"Mới tiếp nhận",consulting:"Đang tư vấn",doing:"Đang thực hiện",revising:"Chờ chỉnh sửa",done:"Hoàn thành"};var r=await fetch("/api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))}),j=await r.json();
-o.innerHTML=r.ok?'<p class="ok">Trạng thái: '+S[j.status]+"</p>"+j.history.map(function(h){return"<small style='display:block'>"+new Date(h.t).toLocaleString("vi-VN")+" – "+E(h.a)+"</small>"}).join(""):'<p class="er">'+E(j.error)+"</p>"};
-route();
-(function(){var it=$("intro"),v=$("iv"),im=$("ii"),d=false,tm=0,skip=false;
-function end(){if(d)return;d=true;clearTimeout(tm);it.classList.add("out");try{sessionStorage.setItem("md-intro","1")}catch(e){}setTimeout(function(){it.remove()},600)}
-try{skip=!!sessionStorage.getItem("md-skip");sessionStorage.removeItem("md-skip")}catch(e){}
-if(skip){d=true;it.remove();return}
-$("isk").onclick=end;
-MD_BRAND.ready.then(function(b){
- var seen=false;try{seen=!!sessionStorage.getItem("md-intro")}catch(e){}
- if(d)return;
- if(b.introEnabled===false||(b.introOnce&&seen)){d=true;it.remove();return}
- var ms=Math.round((b.introSeconds||3)*1000),x=b.intro||{};
- if(x.type==="image"){im.src=x.src;it.classList.add("im");it.style.setProperty("--intro-bg",'url("'+x.src+'")');im.style.animationDuration=ms+"ms";tm=setTimeout(end,ms)}
- else{im.src=b.logo;tm=setTimeout(end,ms+1500);var bad=function(){it.classList.add("fb");clearTimeout(tm);tm=setTimeout(end,ms)};v.onerror=bad;
-  v.onplaying=function(){clearTimeout(tm);tm=setTimeout(end,ms)};v.src=x.src;var p=v.play&&v.play();if(p&&p.catch)p.catch(bad)}})})();
-</script><script src="/flash.js"></script><script src="/contact-fab.js"></script></body></html>
+    <div class="mo" id="au">
+      <div class="mb">
+        <button class="x" data-x aria-label="Đóng">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <div class="tabs" id="at">
+          <button data-a="login" class="on">Đăng nhập</button>
+          <button data-a="reg">Đăng ký</button>
+        </div>
+        <div id="a-login">
+          <label>Tên đăng nhập</label>
+          <input id="l1" autocomplete="username" />
+          <label>Mật khẩu</label>
+          <input id="l2" type="password" autocomplete="current-password" />
+          <p class="er" id="le"></p>
+          <button class="btn" id="lb">Đăng nhập</button>
+        </div>
+        <div id="a-reg" hidden>
+          <label>Tên đăng nhập *</label>
+          <input id="r1" autocomplete="username" />
+          <label>Họ tên *</label>
+          <input id="r2" autocomplete="name" />
+          <label>Số điện thoại</label>
+          <input id="r3" inputmode="tel" autocomplete="tel" />
+          <label>Email</label>
+          <input id="r4" type="email" autocomplete="email" />
+          <label>Mật khẩu * (≥10 ký tự, gồm chữ và số)</label>
+          <input id="r5" type="password" autocomplete="new-password" />
+          <p class="er" id="re"></p>
+          <button class="btn" id="rb">Tạo tài khoản</button>
+        </div>
+      </div>
+    </div>
+    <div class="mo" id="pv">
+      <div class="mb w">
+        <button class="x" data-x aria-label="Đóng">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <div id="pvc"></div>
+      </div>
+    </div>
+    <script src="/packages.js"></script>
+    <script src="/script-tool.js"></script>
+    <script>
+      var renderIcon = function (n, c) {
+        return '<svg class="ic' + (c ? " " + c : "") + '"><use href="#i-' + n + '"/></svg>';
+      };
+
+      var $ = function (i) {
+        return document.getElementById(i);
+      };
+
+      var escapeHtml = function (s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      };
+
+      var fetchJson = function (u) {
+        return fetch(u).then(function (r) {
+          return r.ok ? r.json() : Promise.reject();
+        });
+      };
+      var packages = window.MD_PACKAGES || [];
+      var products = [];
+      var heroMedia = [];
+      var allMedia = [];
+      var newMediaIds = {};
+      var activities = [];
+      var siteStats = {};
+      var featuredIndex = 0;
+      var ROUTES = [
+        "home",
+        "du-an",
+        "goi-dich-vu",
+        "cong-cu",
+        "thu-vien",
+        "thanh-toan",
+        "cai-dat",
+        "tro-giup",
+      ];
+
+      function timeAgo(timestamp) {
+        var minutes = Math.max(1, ((Date.now() - timestamp) / 6e4) | 0);
+        if (minutes < 60) {
+          return minutes + " phút trước";
+        }
+        return minutes < 1440
+          ? ((minutes / 60) | 0) + " giờ trước"
+          : ((minutes / 1440) | 0) + " ngày trước";
+      }
+
+      function mediaMarkup(item, c) {
+        var source = "/media/" + encodeURIComponent(item.file);
+        return item.type === "video"
+          ? '<video src="' + source + '#t=0.5" preload="metadata" muted playsinline></video>'
+          : '<img src="' + source + '" alt="' + escapeHtml(item.title) + '" loading="lazy">';
+      }
+
+      function previewMedia(id) {
+        var x = allMedia.filter(function (v) {
+          return v.id === id;
+        })[0];
+        if (!x) {
+          return;
+        }
+        var s = "/media/" + encodeURIComponent(x.file);
+        $("pvc").innerHTML =
+          (x.type === "video"
+            ? '<video src="' + s + '" controls autoplay playsinline></video>'
+            : '<img class="big" src="' + s + '" alt="">') +
+          '<h3 style="margin:10px 4px 2px">' +
+          escapeHtml(x.title) +
+          '</h3><p class="mu" style="margin:0 4px">' +
+          escapeHtml(x.description) +
+          "</p>";
+        $("pv").classList.add("on");
+      }
+
+      function closeAll() {
+        document.querySelectorAll(".mo").forEach(function (m) {
+          m.classList.remove("on");
+        });
+        $("pvc").innerHTML = "";
+      }
+
+      function renderGallery(container, items, empty) {
+        container.innerHTML = items.length
+          ? items
+              .map(function (x) {
+                var v = x.type === "video";
+                var k = packages[x.pkg];
+                var tag = x.hero ? "Trang chủ" : (k?.n ?? "");
+                return (
+                  '<figure data-v="' +
+                  x.id +
+                  '"><div class="mw">' +
+                  mediaMarkup(x) +
+                  '<span class="bg">' +
+                  (v ? "Video" : "Hình ảnh") +
+                  "</span>" +
+                  (newMediaIds[x.id] ? '<span class="nw">Mới</span>' : "") +
+                  (v ? '<span class="po">' + renderIcon("play", "f") + "</span>" : "") +
+                  "</div><figcaption>" +
+                  escapeHtml(x.title) +
+                  "<small>" +
+                  (tag ? escapeHtml(tag) + " · " : "") +
+                  timeAgo(x.createdAt) +
+                  "</small></figcaption></figure>"
+                );
+              })
+              .join("")
+          : '<p class="mu empty">' + (empty || "Không tìm thấy nội dung phù hợp.") + "</p>";
+      }
+
+      function renderLibrary() {
+        var type =
+          (
+            document.querySelector("#tb .on") || {
+              dataset: {},
+            }
+          ).dataset.f || "";
+        var packageFilter = $("lp").value;
+        var keyword = $("q").value.trim().toLowerCase();
+        var sortOrder = $("ls").value;
+        var results = allMedia.filter(function (x) {
+          return (
+            (!type || x.type === type) &&
+            (packageFilter === "" || String(x.pkg) === packageFilter) &&
+            (!keyword ||
+              (x.title + " " + (x.description || "")).toLowerCase().indexOf(keyword) > -1)
+          );
+        });
+        results.sort(function (a, b) {
+          if (sortOrder === "o") {
+            return a.createdAt - b.createdAt;
+          }
+          return sortOrder === "t"
+            ? String(a.title).localeCompare(b.title, "vi")
+            : b.createdAt - a.createdAt;
+        });
+        $("lc").textContent = results.length + " / " + allMedia.length + " mục";
+        renderGallery(
+          $("g-tv"),
+          results,
+          allMedia.length
+            ? "Không có mục nào khớp bộ lọc hiện tại."
+            : "Thư viện chưa có nội dung. Video và ảnh quản trị viên đăng lên sẽ xuất hiện tại đây.",
+        );
+      }
+
+      function route() {
+        var r = location.hash.slice(1);
+        if (r === "mau-video") {
+          r = "goi-dich-vu";
+          history.replaceState(null, "", "#goi-dich-vu");
+        }
+        if (ROUTES.indexOf(r) < 0) {
+          r = "home";
+        }
+        document.querySelectorAll(".pg").forEach(function (p) {
+          p.classList.toggle("on", p.id === "p-" + r);
+        });
+        document.querySelectorAll("#nv a").forEach(function (a) {
+          a.classList.toggle("on", a.dataset.r === r);
+        });
+        $("sb").classList.remove("on");
+        window.scrollTo(0, 0);
+        if (
+          DATA_READY &&
+          {
+            "thu-vien": 1,
+            "du-an": 1,
+            "goi-dich-vu": 1,
+            home: 1,
+          }[r]
+        ) {
+          refresh();
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var r = t.closest("[data-r]");
+        var q = t.closest("[data-q]");
+        var v = t.closest("[data-v]");
+        if (r) {
+          location.hash = r.dataset.r;
+        }
+        if (q) {
+          goOrder(q.dataset.q);
+        }
+        if (v) {
+          previewMedia(v.dataset.v);
+        }
+        if (t.closest("[data-x]") || t === $("pv") || t === $("au")) {
+          closeAll();
+        }
+        if (!t.closest("#pp,#bl")) {
+          $("pp").classList.remove("on");
+        }
+      });
+
+      window.addEventListener("hashchange", route);
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          $("q").focus();
+        }
+        if (e.key === "Escape") {
+          closeAll();
+        }
+      });
+
+      $("bm").onclick = function () {
+        $("sb").classList.toggle("on");
+      };
+
+      $("q").oninput = function () {
+        if ($("q").value.trim() && location.hash !== "#thu-vien") {
+          location.hash = "thu-vien";
+        }
+        renderLibrary();
+      };
+
+      $("tb").onclick = function (e) {
+        var b = e.target.closest("button");
+        if (!b) {
+          return;
+        }
+        document.querySelectorAll("#tb button").forEach(function (x) {
+          x.classList.toggle("on", x === b);
+        });
+        renderLibrary();
+      };
+
+      function theme(t) {
+        document.documentElement.dataset.theme = t;
+        $("th").innerHTML = renderIcon(t === "dark" ? "sun" : "moon");
+        try {
+          localStorage.setItem("md-theme", t);
+        } catch (error) {
+          console.debug("Không lưu được giao diện", error?.name);
+        }
+      }
+
+      function toggleTheme() {
+        theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+      }
+
+      $("th").onclick = toggleTheme;
+
+      $("th2").onclick = toggleTheme;
+      try {
+        theme(
+          localStorage.getItem("md-theme") ||
+            (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"),
+        );
+      } catch (e) {
+        theme("light");
+      }
+
+      function renderHomeStats() {
+        var formatCount = function (v) {
+          return v >= 1e3 ? (v / 1e3).toFixed(1) + "K" : v;
+        };
+        $("st").innerHTML = [
+          ["Tổng video", siteStats.videos || 0, "Đã đăng trên website"],
+          ["Đơn hàng", siteStats.orders || 0, (siteStats.done || 0) + " đã bàn giao"],
+          [
+            "Lượt truy cập",
+            formatCount(siteStats.visits || 0),
+            "Hôm nay +" + (siteStats.today || 0),
+          ],
+          ["Video & ảnh", siteStats.media || 0, "Trong thư viện"],
+        ]
+          .map(function (s) {
+            return (
+              "<div><span>" +
+              s[0] +
+              "</span><b>" +
+              s[1] +
+              "</b><small>" +
+              s[2] +
+              "</small></div>"
+            );
+          })
+          .join("");
+      }
+
+      function renderHomePackages() {
+        $("cat").innerHTML =
+          packages
+            .map(function (p, i) {
+              return (
+                '<a data-r="goi-dich-vu">' +
+                renderIcon(p.i) +
+                p.n +
+                "<small>" +
+                p.t.split(" · ")[0] +
+                "</small></a>"
+              );
+            })
+            .join("") +
+          '<a data-q="">' +
+          renderIcon("sparkles") +
+          "Tùy chỉnh<small>Báo giá riêng</small></a>";
+        $("pks").innerHTML = packages
+          .map(function (p, i) {
+            return (
+              '<div class="pk' +
+              (i == 1 ? " hot" : "") +
+              '">' +
+              (i == 1 ? '<span class="bd">Phổ biến</span>' : "") +
+              "<h3>" +
+              p.n +
+              '</h3><div class="pp">' +
+              p.price.replace("Từ ", "") +
+              "</div><ul>" +
+              p.f
+                .slice(0, 2)
+                .map(function (l) {
+                  return "<li>" + l + "</li>";
+                })
+                .join("") +
+              '</ul><button class="btn sm' +
+              (i == 1 ? "" : " o") +
+              '" data-q="' +
+              i +
+              '">' +
+              (i == 1 ? "Đăng ký ngay" : "Chọn gói") +
+              "</button></div>"
+            );
+          })
+          .join("");
+      }
+
+      function renderRecentActivity() {
+        $("rc").innerHTML =
+          products
+            .slice(0, 3)
+            .map(function (x) {
+              return (
+                '<div class="pj">' +
+                (x.type === "video"
+                  ? '<video class="th" src="/media/' +
+                    encodeURIComponent(x.file) +
+                    '#t=0.5" preload="metadata" muted></video>'
+                  : '<img class="th" src="/media/' +
+                    encodeURIComponent(x.file) +
+                    '" alt="">') +
+                "<div><b>" +
+                escapeHtml(x.title) +
+                "</b><small>Cập nhật " +
+                timeAgo(x.createdAt) +
+                '</small></div><button class="pl" data-v="' +
+                x.id +
+                '" aria-label="Xem">' +
+                renderIcon("play", "f") +
+                "</button></div>"
+              );
+            })
+            .join("") || '<p class="mu">Chưa có dự án.</p>';
+        $("ac").innerHTML =
+          activities
+            .slice(0, 4)
+            .map(function (a) {
+              return (
+                '<div class="ac"><span>' +
+                renderIcon(activityIcon(a)) +
+                "</span><div>" +
+                escapeHtml(a.x) +
+                "<small style='display:block'>" +
+                timeAgo(Date.parse(a.t)) +
+                "</small></div></div>"
+              );
+            })
+            .join("") || '<p class="mu">Chưa có hoạt động.</p>';
+      }
+
+      function renderPackageExamples() {
+        $("pkl").innerHTML = packages
+          .map(function (p, i) {
+            var a = products.filter(function (x) {
+              return x.pkg === i;
+            });
+            return (
+              '<div class="cd"><div class="hd"><div><h3>' +
+              renderIcon(p.i) +
+              " " +
+              p.n +
+              "</h3><small>" +
+              p.t +
+              "</small></div><b>" +
+              p.price +
+              "</b></div><ul class='mu'>" +
+              p.f
+                .map(function (l) {
+                  return "<li>" + l + "</li>";
+                })
+                .join("") +
+              '</ul><button class="btn sm" data-q="' +
+              i +
+              '">Nhận tư vấn</button><div class="gal" style="margin-top:14px" id="rf' +
+              i +
+              '"></div></div>'
+            );
+          })
+          .join("");
+        packages.forEach(function (p, i) {
+          renderGallery(
+            $("rf" + i),
+            products.filter(function (x) {
+              return x.pkg === i;
+            }),
+          );
+        });
+      }
+
+      function home() {
+        renderUpdates();
+        renderHomeStats();
+        renderHomePackages();
+        renderRecentActivity();
+        renderFeatured();
+        renderGallery(
+          $("g-da"),
+          products
+            .filter(function (x) {
+              return x.type === "video";
+            })
+            .concat(
+              products.filter(function (x) {
+                return x.type !== "video";
+              }),
+            ),
+        );
+        renderLibrary();
+        renderPackageExamples();
+        renderNotifications();
+      }
+
+      function renderFeatured() {
+        var videos = products.filter(function (x) {
+          return x.type === "video";
+        });
+        if (!videos.length) {
+          videos = products;
+        }
+        var x = videos[((featuredIndex % videos.length) + videos.length) % videos.length];
+        $("fv").innerHTML = x
+          ? '<div class="fv" data-v="' +
+            x.id +
+            '" style="cursor:pointer">' +
+            mediaMarkup(x) +
+            '</div><b style="display:block;margin-top:8px">' +
+            escapeHtml(x.title) +
+            "</b>"
+          : '<p class="mu">Chưa có video nổi bật.</p>';
+      }
+
+      $("fp").onclick = function () {
+        featuredIndex--;
+        renderFeatured();
+      };
+
+      $("fn").onclick = function () {
+        featuredIndex++;
+        renderFeatured();
+      };
+
+      function activityIcon(activity) {
+        if (activity.k === "media") {
+          if (activity.type === "video") {
+            return "video";
+          }
+          return activity.type === "image" ? "image" : "megaphone";
+        }
+        return (
+          {
+            order: "cart",
+            done: "check",
+          }[activity.k] || "sparkles"
+        );
+      }
+
+      function renderNotifications() {
+        var seen = 0;
+        try {
+          seen = +(localStorage.getItem("md-seen") || 0);
+        } catch (error) {
+          console.debug("Không đọc được thời điểm xem thông báo", error?.name);
+        }
+        var c = activities.filter(function (a) {
+          return Date.parse(a.t) > seen;
+        }).length;
+        $("bc").hidden = !c;
+        $("bc").textContent = c;
+        $("pp").innerHTML =
+          '<div class="pp-h"><b>Thông báo</b><small>' +
+          (c ? c + " mới" : "Đã xem hết") +
+          "</small></div>" +
+          (activities.length
+            ? activities
+                .map(function (a) {
+                  var x = a.id
+                    ? allMedia.filter(function (v) {
+                        return v.id === a.id;
+                      })[0]
+                    : null;
+                  return (
+                    '<div class="ac' +
+                    (Date.parse(a.t) > seen ? " nw" : "") +
+                    '"' +
+                    (x ? ' data-v="' + escapeHtml(x.id) + '" style="cursor:pointer"' : "") +
+                    "><span>" +
+                    renderIcon(activityIcon(a)) +
+                    "</span><div>" +
+                    escapeHtml(a.x) +
+                    "<small style='display:block'>" +
+                    timeAgo(Date.parse(a.t)) +
+                    "</small></div>" +
+                    (x ? '<span class="ac-th">' + mediaMarkup(x) + "</span>" : "") +
+                    "</div>"
+                  );
+                })
+                .join("")
+            : '<p class="mu" style="padding:8px">Không có thông báo mới.</p>');
+      }
+
+      function lastUpdateSeen(v) {
+        try {
+          if (v === undefined) {
+            return +(localStorage.getItem("md-ub-seen") || 0);
+          }
+          localStorage.setItem("md-ub-seen", v);
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function updateIcon(hasVideo, hasImage) {
+        if (hasVideo && hasImage) {
+          return "megaphone";
+        }
+        return hasVideo ? "video" : "image";
+      }
+
+      function renderUpdates() {
+        var seen = lastUpdateSeen();
+        var now = Date.now();
+        var updates = allMedia
+          .filter(function (x) {
+            return x.createdAt > seen && now - x.createdAt < 6048e5;
+          })
+          .sort(function (a, b) {
+            return b.createdAt - a.createdAt;
+          });
+        updates.forEach(function (x) {
+          newMediaIds[x.id] = 1;
+        });
+        var bar = $("ub");
+        bar.hidden = !updates.length;
+        if (!updates.length) {
+          return;
+        }
+        var hasVideos = updates.filter(function (x) {
+          return x.type === "video";
+        }).length;
+        var hasImages = updates.length - hasVideos;
+        var latest = updates[0];
+        $("ubi").innerHTML = renderIcon(updateIcon(hasVideos, hasImages));
+        const prefix =
+          latest.type === "video" ? "Video mới vừa được đăng: " : "Ảnh mới vừa được đăng: ";
+        $("ubt").textContent =
+          updates.length === 1
+            ? prefix + latest.title
+            : updates.length + " nội dung mới vừa được cập nhật";
+        $("ubs").textContent =
+          [hasVideos ? hasVideos + " video" : "", hasImages ? hasImages + " ảnh" : ""]
+            .filter(Boolean)
+            .join(" · ") +
+          " · " +
+          timeAgo(latest.createdAt);
+        $("ubth").innerHTML = updates
+          .slice(0, 3)
+          .map(function (x) {
+            return '<span class="ub-ti">' + mediaMarkup(x) + "</span>";
+          })
+          .join("");
+        bar.dataset.t = latest.createdAt;
+        bar.dataset.first = latest.id;
+      }
+
+      $("ubv").onclick = function () {
+        lastUpdateSeen(+$("ub").dataset.t);
+        $("ub").hidden = true;
+        if (location.hash === "#thu-vien") {
+          renderLibrary();
+        } else {
+          location.hash = "thu-vien";
+        }
+      };
+
+      $("ubx").onclick = function () {
+        lastUpdateSeen(+$("ub").dataset.t);
+        $("ub").hidden = true;
+      };
+
+      $("bl").onclick = function () {
+        $("pp").classList.toggle("on");
+        $("bc").hidden = true;
+        try {
+          localStorage.setItem("md-seen", Date.now());
+        } catch (error) {
+          console.debug("Không lưu được thời điểm xem thông báo", error?.name);
+        }
+      };
+      var SVG =
+        '<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#d9d4ff"/><rect x="40" y="30" width="220" height="125" rx="10" fill="#26294f"/><rect x="50" y="40" width="130" height="75" rx="6" fill="#8e7bff"/><path d="M100 60l30 17-30 17z" fill="#fff"/><rect x="190" y="40" width="60" height="75" rx="6" fill="#3a3e75"/><rect x="50" y="122" width="200" height="22" rx="5" fill="#3a3e75"/><rect x="56" y="128" width="60" height="10" rx="3" fill="#8bcbff"/><rect x="124" y="128" width="80" height="10" rx="3" fill="#f4a8d8"/><rect x="20" y="158" width="260" height="10" rx="5" fill="#b9b2ff"/></svg>';
+
+      $("hm").innerHTML = SVG;
+      var heroTimer = null;
+      var heroSignature = "";
+
+      function hero() {
+        var sig = heroMedia
+          .map(function (h) {
+            return h.id;
+          })
+          .join();
+        if (sig === heroSignature) {
+          return;
+        }
+        heroSignature = sig;
+        clearInterval(heroTimer);
+        if (!heroMedia.length) {
+          $("hm").innerHTML = SVG;
+          return;
+        }
+        var i = 0;
+
+        function sh() {
+          var x = heroMedia[i % heroMedia.length];
+          $("hm").innerHTML =
+            x.type === "video"
+              ? '<video src="/media/' +
+                encodeURIComponent(x.file) +
+                '" autoplay muted loop playsinline></video>'
+              : '<img src="/media/' + encodeURIComponent(x.file) + '" alt="">';
+          i++;
+        }
+        sh();
+        if (heroMedia.length > 1) {
+          heroTimer = setInterval(sh, 6e3);
+        }
+      }
+      var currentUser = null;
+      var csrfToken = "";
+      var statusLabels = {
+        new: "Mới tiếp nhận",
+        consulting: "Đang tư vấn",
+        doing: "Đang thực hiện",
+        revising: "Chờ chỉnh sửa",
+        done: "Hoàn thành",
+      };
+
+      function post(url, body) {
+        return fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-csrf": csrfToken,
+          },
+          body: JSON.stringify(body || {}),
+        }).then(function (r) {
+          return r.json().then(function (j) {
+            if (!r.ok) {
+              throw Error(j.error || "Có lỗi xảy ra");
+            }
+            return j;
+          });
+        });
+      }
+
+      function loadMyOrders() {
+        var b = $("mol");
+        if (!currentUser) {
+          b.innerHTML =
+            '<p class="mu">Đăng nhập để xem các đơn hàng của bạn.</p><button class="btn sm" data-a="login">Đăng nhập / Đăng ký</button>';
+          return;
+        }
+        fetchJson("/api/my-leads")
+          .then(function (a) {
+            b.innerHTML = a.length
+              ? a
+                  .map(function (l) {
+                    return (
+                      '<div class="ac"><div><b>' +
+                      escapeHtml(l.code) +
+                      "</b> · " +
+                      escapeHtml(l.pkg || "Tùy chỉnh") +
+                      ' · <span class="ok">' +
+                      (statusLabels[l.status] || "") +
+                      "</span><small style='display:block'>" +
+                      new Date(l.createdAt).toLocaleString("vi-VN") +
+                      "</small></div></div>"
+                    );
+                  })
+                  .join("")
+              : '<p class="mu">Bạn chưa có đơn nào.</p>';
+          })
+          .catch(function () {
+            b.innerHTML = "";
+          });
+      }
+
+      function loadCurrentUser() {
+        return fetchJson("/api/me")
+          .catch(function () {
+            return {};
+          })
+          .then(function (m) {
+            currentUser = m.logged ? m : null;
+            csrfToken = m.csrf || "";
+            $("me").innerHTML = currentUser
+              ? '<span class="av">' +
+                escapeHtml((currentUser.name || currentUser.u)[0].toUpperCase()) +
+                "</span><span>" +
+                escapeHtml(currentUser.name || currentUser.u) +
+                "</span>"
+              : '<span class="av">' + renderIcon("user") + "</span><span>Đăng nhập</span>";
+            const adminLink = currentUser?.admin
+              ? '<div class="mi" data-h="/admin.html">' +
+                renderIcon("monitor") +
+                " Trang quản trị (" +
+                escapeHtml(currentUser.role) +
+                ")</div>"
+              : "";
+            $("mp").innerHTML = currentUser
+              ? '<div class="mi" data-r="thanh-toan">' +
+                renderIcon("box") +
+                " Đơn của tôi</div>" +
+                adminLink +
+                '<div class="mi" id="lo">' +
+                renderIcon("logout") +
+                " Đăng xuất</div>"
+              : "";
+            loadMyOrders();
+          });
+      }
+
+      function openAuth(t) {
+        var l = t !== "reg";
+        $("a-login").hidden = !l;
+        $("a-reg").hidden = l;
+        document.querySelectorAll("#at button").forEach(function (b) {
+          b.classList.toggle("on", (b.dataset.a === "login") === l);
+        });
+        $("le").textContent = $("re").textContent = "";
+        $("au").classList.add("on");
+        setTimeout(function () {
+          $(l ? "l1" : "r1").focus();
+        }, 50);
+      }
+
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-a]");
+        if (a) {
+          openAuth(a.dataset.a);
+        }
+        if (!e.target.closest("#mp,#me")) {
+          $("mp").classList.remove("on");
+        }
+      });
+
+      $("me").onclick = function () {
+        if (currentUser) {
+          $("mp").classList.toggle("on");
+        } else {
+          openAuth("login");
+        }
+      };
+
+      $("mp").onclick = function (e) {
+        var t = e.target.closest(".mi");
+        if (!t) {
+          return;
+        }
+        $("mp").classList.remove("on");
+        if (t.id === "lo") {
+          post("/api/logout").then(loadCurrentUser);
+        } else if (t.dataset.h) {
+          location.href = t.dataset.h;
+        }
+      };
+
+      $("lb").onclick = function () {
+        $("le").textContent = "";
+        post("/api/login", {
+          username: $("l1").value.trim(),
+          password: $("l2").value,
+        })
+          .then(function (j) {
+            $("l2").value = "";
+            closeAll();
+            return loadCurrentUser();
+          })
+          .catch(function (e) {
+            $("le").textContent = e.message;
+          });
+      };
+
+      $("rb").onclick = function () {
+        var p = $("r5").value;
+        $("re").textContent = "";
+        if (p.length < 10 || !/\d/.test(p) || !/[a-zA-Z]/.test(p)) {
+          $("re").textContent = "Mật khẩu tối thiểu 10 ký tự, gồm chữ và số.";
+          return;
+        }
+        post("/api/register", {
+          u: $("r1").value.trim(),
+          name: $("r2").value.trim(),
+          phone: $("r3").value.trim(),
+          email: $("r4").value.trim(),
+          pw: p,
+        })
+          .then(function () {
+            $("r5").value = "";
+            closeAll();
+            return loadCurrentUser();
+          })
+          .catch(function (e) {
+            $("re").textContent = e.message;
+          });
+      };
+      ["l1", "l2"].forEach(function (i) {
+        $(i).onkeydown = function (e) {
+          if (e.key === "Enter") {
+            $("lb").click();
+          }
+        };
+      });
+      loadCurrentUser();
+      fetchJson("/api/content")
+        .then(function (c) {
+          $("pol").textContent =
+            "Chỉnh sửa: " + c.policy.revision + " Thanh toán: " + c.policy.payment;
+        })
+        .catch((error) => {
+          console.debug("Không tải được nội dung trang chủ", error?.name);
+        });
+      var DATA_READY = false;
+      var LASTLOAD = 0;
+      var LOADING = null;
+      var productLoadFailed = false;
+
+      function toAll() {
+        allMedia = products.concat(
+          heroMedia.map(function (h) {
+            return {
+              id: "h" + h.id,
+              title:
+                h.type === "video"
+                  ? "Video trình chiếu trang chủ"
+                  : "Ảnh trình chiếu trang chủ",
+              description: "",
+              pkg: null,
+              type: h.type,
+              file: h.file,
+              createdAt: h.createdAt,
+              hero: true,
+            };
+          }),
+        );
+      }
+
+      function load(first) {
+        if (LOADING) {
+          return LOADING;
+        }
+        LOADING = Promise.all([
+          fetchJson("/api/public-stats" + (first ? "?count=1" : "")).catch(function () {
+            return null;
+          }),
+          fetchJson("/api/products").catch(function () {
+            return null;
+          }),
+          fetchJson("/api/hero-media").catch(function () {
+            return null;
+          }),
+          fetchJson("/api/activity").catch(function () {
+            return null;
+          }),
+        ])
+          .then(function (r) {
+            if (r[0]) {
+              siteStats = r[0];
+            }
+            productLoadFailed = r[1] === null;
+            if (r[1]) {
+              products = r[1];
+            }
+            if (r[2]) {
+              heroMedia = r[2];
+            }
+            if (r[3]) {
+              activities = r[3];
+            }
+            toAll();
+            hero();
+            DATA_READY = true;
+            LASTLOAD = Date.now();
+            home();
+          })
+          .then(
+            function () {
+              LOADING = null;
+            },
+            function () {
+              LOADING = null;
+            },
+          );
+        return LOADING;
+      }
+
+      function refresh() {
+        if (Date.now() - LASTLOAD > 8000) {
+          load(false);
+        }
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+          refresh();
+        }
+      });
+      setInterval(function () {
+        if (!document.hidden) {
+          load(false);
+        }
+      }, 6e4);
+
+      $("lr").onclick = function () {
+        var b = $("lr");
+        b.disabled = true;
+        LASTLOAD = 0;
+        load(false).then(function () {
+          b.disabled = false;
+        });
+      };
+      load(true);
+
+      $("lp").innerHTML =
+        '<option value="">Mọi gói dịch vụ</option>' +
+        packages
+          .map(function (p, i) {
+            return '<option value="' + i + '">' + escapeHtml(p.n) + "</option>";
+          })
+          .join("");
+
+      $("lp").onchange = $("ls").onchange = renderLibrary;
+
+      function goOrder(k, note) {
+        var u = "/order.html";
+        var q = [];
+        if (k !== "" && k != null && packages[+k]) {
+          q.push("pkg=" + encodeURIComponent(packages[+k].n));
+        }
+        if (note) {
+          q.push("note=" + encodeURIComponent(String(note).slice(0, 1500)));
+        }
+        location.href = u + (q.length ? "?" + q.join("&") : "");
+      }
+      var scriptResult = null;
+      var scriptOptions = null;
+      (function () {
+        var S = window.MDScript;
+        if (!S) {
+          return;
+        }
+
+        function fillSel(id, items, def) {
+          $(id).innerHTML = items
+            .map(function (i) {
+              return (
+                '<option value="' +
+                escapeHtml(i[0]) +
+                '"' +
+                (i[0] === def ? " selected" : "") +
+                ">" +
+                escapeHtml(i[1]) +
+                "</option>"
+              );
+            })
+            .join("");
+        }
+        fillSel(
+          "t2",
+          S.PLATFORMS.map(function (n) {
+            return [n, n];
+          }),
+          "TikTok",
+        );
+        fillSel(
+          "t7",
+          Object.keys(S.DUR).map(function (k) {
+            return [k, S.DUR[k].l];
+          }),
+          "30",
+        );
+        fillSel(
+          "t3",
+          Object.keys(S.GOALS).map(function (k) {
+            return [k, S.GOALS[k].l];
+          }),
+          "brand",
+        );
+        fillSel(
+          "t6",
+          Object.keys(S.STYLES).map(function (k) {
+            return [k, S.STYLES[k].l];
+          }),
+          "fun",
+        );
+        fillSel(
+          "t5",
+          [
+            ["all", "Mọi đối tượng"],
+            ["young", "Giới trẻ 18–25"],
+            ["office", "Dân văn phòng"],
+            ["parent", "Phụ huynh"],
+            ["owner", "Chủ doanh nghiệp nhỏ"],
+          ],
+          "all",
+        );
+
+        function gen(scroll) {
+          scriptOptions = {
+            brand: $("t1").value,
+            offer: $("t4").value,
+            platform: $("t2").value,
+            dur: $("t7").value,
+            goal: $("t3").value,
+            style: $("t6").value,
+            aud: $("t5").value,
+          };
+          scriptResult = S.make(scriptOptions);
+          $("to").innerHTML =
+            '<div class="sc-bar"><button class="btn o sm" type="button" id="sre">' +
+            renderIcon("refresh") +
+            ' Tạo lại</button><button class="btn o sm" type="button" id="scp">' +
+            renderIcon("copy") +
+            ' Sao chép</button><button class="btn sm" type="button" id="sor">Nhờ Hoaky dựng video này →</button><span class="mu" id="smsg" role="status"></span></div>' +
+            S.html(scriptResult);
+          if (scroll && window.matchMedia("(max-width:1100px)").matches) {
+            $("to").scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        }
+        $("sf").onsubmit = function (e) {
+          e.preventDefault();
+          gen(true);
+        };
+        $("to").onclick = function (e) {
+          var b = e.target.closest("button");
+          if (!b || !scriptResult) {
+            return;
+          }
+          if (b.id === "sre") {
+            gen(false);
+          }
+          if (b.id === "scp") {
+            var t = S.text(scriptResult);
+
+            var done = function () {
+              $("smsg").textContent = "Đã sao chép kịch bản.";
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(t).then(done, function () {
+                $("smsg").textContent = "Không sao chép được, hãy chọn và sao chép thủ công.";
+              });
+            } else {
+              var ta = document.createElement("textarea");
+              ta.value = t;
+              document.body.appendChild(ta);
+              ta.select();
+              try {
+                document.execCommand("copy");
+                done();
+              } catch (x) {
+                $("smsg").textContent = "Không sao chép được.";
+              }
+              ta.remove();
+            }
+          }
+          if (b.id === "sor") {
+            goOrder(
+              "",
+              "Kịch bản đã tạo từ công cụ Hoaky.\n" +
+                scriptResult.note +
+                "\nMong Hoaky dựng video theo kịch bản này.",
+            );
+          }
+        };
+      })();
+
+      $("tf").onsubmit = async function (e) {
+        e.preventDefault();
+        var o = $("tr");
+        var S = {
+          new: "Mới tiếp nhận",
+          consulting: "Đang tư vấn",
+          doing: "Đang thực hiện",
+          revising: "Chờ chỉnh sửa",
+          done: "Hoàn thành",
+        };
+        var r = await fetch("/api/track", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(Object.fromEntries(new FormData(e.target))),
+        });
+        var j = await r.json();
+        o.innerHTML = r.ok
+          ? '<p class="ok">Trạng thái: ' +
+            S[j.status] +
+            "</p>" +
+            j.history
+              .map(function (h) {
+                return (
+                  "<small style='display:block'>" +
+                  new Date(h.t).toLocaleString("vi-VN") +
+                  " – " +
+                  escapeHtml(h.a) +
+                  "</small>"
+                );
+              })
+              .join("")
+          : '<p class="er">' + escapeHtml(j.error) + "</p>";
+      };
+      route();
+      (function () {
+        var intro = $("intro");
+        var video = $("iv");
+        var image = $("ii");
+        var finished = false;
+        var timer = 0;
+        var skip = false;
+
+        function finishIntro() {
+          if (finished) {
+            return;
+          }
+          finished = true;
+          clearTimeout(timer);
+          intro.classList.add("out");
+          try {
+            sessionStorage.setItem("md-intro", "1");
+          } catch (error) {
+            console.debug("Không lưu được trạng thái intro", error?.name);
+          }
+          setTimeout(function () {
+            intro.remove();
+          }, 600);
+        }
+        try {
+          skip = !!sessionStorage.getItem("md-skip");
+          sessionStorage.removeItem("md-skip");
+        } catch (error) {
+          console.debug("Không đọc được tùy chọn bỏ qua intro", error?.name);
+        }
+        if (skip) {
+          finished = true;
+          intro.remove();
+          return;
+        }
+        $("isk").onclick = finishIntro;
+        MD_BRAND.ready.then(function (settings) {
+          var seen = false;
+          try {
+            seen = !!sessionStorage.getItem("md-intro");
+          } catch (error) {
+            console.debug("Không đọc được trạng thái intro", error?.name);
+          }
+          if (finished) {
+            return;
+          }
+          if (settings.introEnabled === false || (settings.introOnce && seen)) {
+            finished = true;
+            intro.remove();
+            return;
+          }
+          var durationMs = Math.round((settings.introSeconds || 3) * 1000);
+          var media = settings.intro || {};
+          if (media.type === "image") {
+            image.src = media.src;
+            intro.classList.add("im");
+            intro.style.setProperty("--intro-bg", 'url("' + media.src + '")');
+            image.style.animationDuration = durationMs + "ms";
+            timer = setTimeout(finishIntro, durationMs);
+          } else {
+            image.src = settings.logo;
+            timer = setTimeout(finishIntro, durationMs + 1500);
+
+            var showFallback = function () {
+              intro.classList.add("fb");
+              clearTimeout(timer);
+              timer = setTimeout(finishIntro, durationMs);
+            };
+            video.onerror = showFallback;
+            video.onplaying = function () {
+              clearTimeout(timer);
+              timer = setTimeout(finishIntro, durationMs);
+            };
+            video.src = media.src;
+            var playback = video.play && video.play();
+            if (playback && playback.catch) {
+              playback.catch(showFallback);
+            }
+          }
+        });
+      })();
+    </script>
+    <script src="/flash.js"></script>
+    <script src="/contact-fab.js"></script>
+  </body>
+</html>

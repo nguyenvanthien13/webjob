@@ -1,6 +1,9 @@
 # Hoaky STUDIO
+
+## Khởi chạy
+
 1. `npm install && npm start` → http://localhost:3000 (trang đặt dịch vụ: /order.html, quản trị: /admin.html)
-2. Lần chạy đầu hệ thống tạo tài khoản admin với mật khẩu ngẫu nhiên, in ra terminal; bạn sẽ được nhắc đổi ngay.
+2. Trước lần chạy đầu, đặt `ADMIN_USER` và `ADMIN_PASS` trong môi trường triển khai. Nếu thiếu `ADMIN_PASS`, ứng dụng tạo mật khẩu tạm và in ra terminal một lần. Đổi mật khẩu sau khi đăng nhập. Biến môi trường chỉ có tác dụng khi chưa có `data/users.json`.
 3. Triển khai thật: đặt `COOKIE_SECURE=1`, `TRUST_PROXY=1`, `HOST=0.0.0.0`, `SITE_URL=https://tenmien`, chạy sau Caddy (xem Caddyfile) để có HTTPS.
 4. Dữ liệu: thư mục data/ (leads.json, users.json, content.json, audit.log, backup/ tự sao lưu mỗi ngày).
 
@@ -96,3 +99,19 @@ Phân công, tiến độ, deadline, trao đổi, thanh toán, báo cáo, hỗ t
 - **Admin – Nhật ký hoạt động** tự làm mới mỗi lần mở mục, hiển thị giờ Việt Nam.
 - **CSP**: cho phép `blob:` với ảnh/video để ảnh xem trước (logo, intro, thumbnail khi đăng media) hiện được.
 - **Form đặt dịch vụ**: gửi quá nhanh (<2,5 giây sau khi tải trang) trước đây trả "thành công" nhưng không lưu phiếu và hiện "mã: undefined". Nay báo "vui lòng chờ vài giây rồi bấm Gửi lại"; trang cũng không báo thành công nếu server không trả mã phiếu.
+
+## Kiểm thử và bảo trì
+
+Chạy `npm test` với Node.js 18 trở lên sau khi cài các gói trong `package-lock.json`. Tệp [test-flow.js](test-flow.js) khởi động Express trên một cổng trống của máy, dùng bản sao tạm và xóa bản sao sau kiểm thử. Bộ kiểm thử không dùng tài khoản hay đơn hàng thật.
+
+### Luồng dữ liệu
+
+1. [server.js](server.js) đọc cấu hình và gọi `seedPublicContent` để khởi tạo từng tệp nội dung chưa có từ `site-seed/`. Hàm `readJson` chỉ trả giá trị mặc định khi thiếu tệp. Nếu JSON hỏng, cần kiểm tra và khôi phục tệp từ bản sao lưu.
+2. `createSession` cấp cookie khi đăng nhập. `requireRole` kiểm tra phiên, vai trò và CSRF. `requirePermission` kiểm tra quyền cho từng thao tác.
+3. [public/admin.html](public/admin.html) hiển thị mục Logo và Liên hệ khi tài khoản có ít nhất một trong hai quyền. `loadBrand` tải thương hiệu, còn `renderContact` đưa dữ liệu liên hệ vào biểu mẫu. Hai phần tải độc lập.
+4. [media.js](media.js) dùng `parseMedia` để giải mã và giới hạn dung lượng. `matchesSignature` đối chiếu phần đầu tệp với định dạng khai báo. `saveLeadAttachments` áp dụng giới hạn riêng cho tệp khách hàng.
+5. `validateLead` kiểm tra thông tin khách hàng và số lượng tệp. `buildLead` tạo phiếu trước khi `writeJson` ghi qua tệp tạm. Trong [features.js](features.js), `updateOrder` lưu thay đổi và lịch sử, còn `serializeOrder` lọc trường dữ liệu theo vai trò.
+
+### Khi sửa giao diện
+
+Các trang trong `public/` dùng JavaScript riêng và các tệp dùng chung như `brand.js`, `contact-fab.js` và `flash.js`. Kiểm tra thêm bằng trình duyệt sau khi sửa HTML, CSS hoặc sự kiện trên trang. Cấu hình Prettier nằm trong [package.json](package.json).
