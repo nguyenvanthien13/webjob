@@ -14,8 +14,10 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,400&display=swap" />
     <link rel="stylesheet" href="/md-ui.css" />
     <script src="/brand.js"></script>
+    <link rel="stylesheet" href="/wedding-frame.css" />
   </head>
   <body>
     <script></script>
@@ -269,13 +271,12 @@
             <div class="cd hero">
               <div>
                 <h1>
-                  Biến ý tưởng
+                  Giữ trọn
                   <br />
-                  thành
-                  <em>video</em>
-                  đỉnh cao!
+                  khoảnh khắc
+                  <em>đôi mình</em>
                 </h1>
-                <p>Dễ dàng - Nhanh chóng - Chuyên nghiệp</p>
+                <p>Giữ trọn khoảnh khắc, kể mãi chuyện đôi mình</p>
                 <button class="btn" data-q="">Bắt đầu ngay →</button>
               </div>
               <div class="hm" id="hm"></div>
@@ -392,9 +393,11 @@
           <div class="gal" id="g-tv"><p class="mu">Đang tải thư viện…</p></div>
         </section>
         <section class="pg" id="p-goi-dich-vu">
-          <div class="hd">
+          <div class="pk-head">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="24" cy="26" r="17"/><circle cx="42" cy="28" r="17"/><path d="M24 8c-3-6-10-2 0 4 10-6 3-10 0-4z"/></svg>
             <h2>Gói dịch vụ</h2>
-            <small>Chọn gói phù hợp rồi gửi yêu cầu tại trang đặt dịch vụ</small>
+            <i></i>
+            <small>Lưu giữ khoảnh khắc, vun đắp hạnh phúc ♡</small>
           </div>
           <div id="pkl" style="display: grid; gap: 16px"></div>
         </section>
@@ -411,10 +414,10 @@
           <div class="sct">
             <form class="cd scf" id="sf" autocomplete="off">
               <h3>Thông tin video</h3>
-              <label for="t1">Ngành / thương hiệu</label>
-              <input id="t1" placeholder="VD: tiệm nail, spa, quán cà phê" maxlength="80" />
+              <label for="t1">Tên cô dâu & chú rể</label>
+              <input id="t1" placeholder="VD: Minh & Lan" maxlength="80" />
               <label for="t4">Ưu đãi / sản phẩm nổi bật (không bắt buộc)</label>
-              <input id="t4" placeholder="VD: giảm 30% combo chăm sóc da" maxlength="100" />
+              <input id="t4" placeholder="VD: tặng album khi đặt sớm" maxlength="100" />
               <div class="r2">
                 <div>
                   <label for="t2">Nền tảng</label>
@@ -559,7 +562,9 @@
       </div>
     </div>
     <div class="mo" id="pv">
-      <div class="mb w">
+      <div class="mb w photo-modal">
+        <img class="deco tl" src="/assets/frame-flower.png" alt="" />
+        <img class="deco br" src="/assets/frame-bouquet.png" alt="" />
         <button class="x" data-x aria-label="Đóng">
           <svg class="ic"><use href="#i-x" /></svg>
         </button>
@@ -642,11 +647,11 @@
           (x.type === "video"
             ? '<video src="' + s + '" controls autoplay playsinline></video>'
             : '<img class="big" src="' + s + '" alt="">') +
-          '<h3 style="margin:10px 4px 2px">' +
+          '<div class="caption"><h3>' +
           escapeHtml(x.title) +
-          '</h3><p class="mu" style="margin:0 4px">' +
+          '</h3><p>' +
           escapeHtml(x.description) +
-          "</p>";
+          "</p></div>";
         $("pv").classList.add("on");
       }
 
@@ -952,43 +957,59 @@
             .join("") || '<p class="mu">Chưa có hoạt động.</p>';
       }
 
+      var openPk = {};
+
       function renderPackageExamples() {
-        $("pkl").innerHTML = packages
-          .map(function (p, i) {
-            var a = products.filter(function (x) {
-              return x.pkg === i;
-            });
-            return (
-              '<div class="cd"><div class="hd"><div><h3>' +
-              renderIcon(p.i) +
-              " " +
-              p.n +
-              "</h3><small>" +
-              p.t +
-              "</small></div><b>" +
-              p.price +
-              "</b></div><ul class='mu'>" +
-              p.f
-                .map(function (l) {
-                  return "<li>" + l + "</li>";
-                })
-                .join("") +
-              '</ul><button class="btn sm" data-q="' +
-              i +
-              '">Nhận tư vấn</button><div class="gal" style="margin-top:14px" id="rf' +
-              i +
-              '"></div></div>'
-            );
-          })
-          .join("");
+        var subs = [
+          "Ghi lại những khoảnh khắc đẹp nhất",
+          "Gửi lời mời đến người thân yêu",
+          "Kể trọn câu chuyện ngày chung đôi",
+        ];
+        $("pkl").innerHTML =
+          packages
+            .map(function (p, i) {
+              var x = products
+                .filter(function (m) { return m.pkg === i; })
+                .sort(function (m, n) {
+                  return (m.type === "video") - (n.type === "video") || n.createdAt - m.createdAt;
+                })[0];
+              var src = x ? "/media/" + encodeURIComponent(x.file) : "";
+              var media = !x
+                ? ""
+                : x.type === "video"
+                  ? '<video src="' + src + '#t=0.5" preload="metadata" muted></video>'
+                  : '<img src="' + src + '" alt="' + p.n + '">';
+              return (
+                '<article class="ar"><div class="ar-row"><div class="ar-photo"' +
+                (x ? ' data-v="' + x.id + '"' : "") + ">" + media + "</div>" +
+                '<div class="ar-info"><h3>' + p.n + "</h3><p>" + (subs[i] || p.t) + "</p></div>" +
+                '<div class="ar-price"><span>Chỉ từ</span><b>' + p.price.replace("Từ ", "") + "</b>" +
+                '<button data-q="' + i + '">Nhận tư vấn →</button></div></div>' +
+                '<button type="button" class="ar-more" data-i="' + i + '" aria-controls="rf' + i + '" aria-expanded="' + !!openPk[i] + '">Xem sản phẩm <i></i></button>' +
+                '<div class="gal" id="rf' + i + '"' + (openPk[i] ? "" : " hidden") + '></div></article>'
+              );
+            })
+            .join("") +
+          '<div class="ar-end"><svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="24" cy="28" r="16"/><circle cx="40" cy="28" r="16"/><path d="M32 11c-9-5-4-13 0-7 4-6 9 2 0 7z"/></svg>' +
+          "<h3>Hãy chọn gói dịch vụ phù hợp</h3><p>để lưu giữ những khoảnh khắc đẹp nhất</p>" +
+          '<button type="button" id="ar-up">Xem các gói dịch vụ →</button></div>';
         packages.forEach(function (p, i) {
-          renderGallery(
-            $("rf" + i),
-            products.filter(function (x) {
-              return x.pkg === i;
-            }),
-          );
+          var list = products
+            .filter(function (x) { return x.pkg === i; })
+            .sort(function (x, y) { return y.createdAt - x.createdAt; });
+          renderGallery($("rf" + i), list, "Gói này chưa có sản phẩm.");
         });
+        document.querySelectorAll(".ar-more").forEach(function (btn) {
+          btn.onclick = function () {
+            var i = btn.dataset.i;
+            openPk[i] = !openPk[i];
+            btn.setAttribute("aria-expanded", openPk[i]);
+            $("rf" + i).hidden = !openPk[i];
+          };
+        });
+        $("ar-up").onclick = function () {
+          $("p-goi-dich-vu").scrollIntoView({ behavior: "smooth" });
+        };
       }
 
       function home() {
@@ -1191,7 +1212,7 @@
         }
       };
       var SVG =
-        '<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#d9d4ff"/><rect x="40" y="30" width="220" height="125" rx="10" fill="#26294f"/><rect x="50" y="40" width="130" height="75" rx="6" fill="#8e7bff"/><path d="M100 60l30 17-30 17z" fill="#fff"/><rect x="190" y="40" width="60" height="75" rx="6" fill="#3a3e75"/><rect x="50" y="122" width="200" height="22" rx="5" fill="#3a3e75"/><rect x="56" y="128" width="60" height="10" rx="3" fill="#8bcbff"/><rect x="124" y="128" width="80" height="10" rx="3" fill="#f4a8d8"/><rect x="20" y="158" width="260" height="10" rx="5" fill="#b9b2ff"/></svg>';
+        '<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#e0d8c9"/><rect x="40" y="30" width="220" height="125" rx="10" fill="#332b20"/><rect x="50" y="40" width="130" height="75" rx="6" fill="#ba8512"/><path d="M100 60l30 17-30 17z" fill="#ffffff"/><rect x="190" y="40" width="60" height="75" rx="6" fill="#4e412c"/><rect x="50" y="122" width="200" height="22" rx="5" fill="#4e412c"/><rect x="56" y="128" width="60" height="10" rx="3" fill="#ecbf42"/><rect x="124" y="128" width="80" height="10" rx="3" fill="#ccbea5"/><rect x="20" y="158" width="260" height="10" rx="5" fill="#e9b21d"/></svg>';
 
       $("hm").innerHTML = SVG;
       var heroTimer = null;

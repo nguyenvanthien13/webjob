@@ -2,16 +2,16 @@
    Keeps existing markup, scripts, API contracts and page behavior intact. */
 :root {
   color-scheme: light;
-  --md-bg: #f7f8ff;
-  --md-card: rgba(255, 255, 255, 0.86);
-  --md-primary: #6655f5;
-  --md-secondary: #a99bff;
-  --md-blue: #8bcbff;
-  --md-pink: #f4ddf5;
-  --md-ink: #20264a;
-  --md-muted: #858ba8;
-  --md-border: #e8e9f5;
-  --md-shadow: 0 12px 34px rgba(78, 78, 145, 0.09);
+  --md-bg: #f8f2e7;
+  --md-card: rgba(255, 250, 240, 0.86);
+  --md-primary: #91680e;
+  --md-secondary: #d3a015;
+  --md-blue: #ecbf42;
+  --md-pink: #edddbf;
+  --md-ink: #2e281e;
+  --md-muted: #a3895b;
+  --md-border: #f0e3cb;
+  --md-shadow: 0 12px 34px rgba(99, 83, 56, 0.09);
 }
 html {
   background: var(--md-bg) !important;
@@ -19,8 +19,8 @@ html {
 }
 body {
   background:
-    radial-gradient(ellipse at 12% 0%, rgba(169, 155, 255, 0.22), transparent 34%),
-    radial-gradient(ellipse at 92% 8%, rgba(139, 203, 255, 0.24), transparent 30%),
+    radial-gradient(ellipse at 12% 0%, rgba(211, 160, 21, 0.22), transparent 34%),
+    radial-gradient(ellipse at 92% 8%, rgba(236, 191, 66, 0.24), transparent 30%),
     var(--md-bg) !important;
   color: var(--md-ink) !important;
   font-family: "Be Vietnam Pro", "Inter", sans-serif !important;
@@ -61,46 +61,46 @@ button:disabled,
   transform: none;
 }
 :focus-visible {
-  outline: 3px solid rgba(102, 85, 245, 0.28) !important;
+  outline: 3px solid rgba(145, 104, 14, 0.28) !important;
   outline-offset: 2px;
 }
 input,
 select,
 textarea {
-  background: rgba(255, 255, 255, 0.92) !important;
+  background: rgba(255, 250, 240, 0.92) !important;
   color: var(--md-ink) !important;
   border: 1px solid var(--md-border) !important;
   border-radius: 12px !important;
-  box-shadow: inset 0 1px 2px rgba(32, 38, 74, 0.025);
+  box-shadow: inset 0 1px 2px rgba(46, 40, 30, 0.025);
 }
 input::placeholder,
 textarea::placeholder {
-  color: #a3a8bf;
+  color: #baa684;
 }
 select option {
-  background: #fff !important;
+  background: #fffaf0 !important;
   color: var(--md-ink) !important;
 }
 ::selection {
-  background: rgba(102, 85, 245, 0.18);
+  background: rgba(145, 104, 14, 0.18);
   color: var(--md-ink);
 }
 /* Homepage */
 body > header,
 header:not(.hd) {
-  background: rgba(255, 255, 255, 0.78) !important;
+  background: rgba(255, 250, 240, 0.78) !important;
   color: var(--md-ink) !important;
-  border-bottom: 1px solid rgba(232, 233, 245, 0.9) !important;
+  border-bottom: 1px solid rgba(240, 227, 203, 0.9) !important;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 4px 22px rgba(60, 65, 120, 0.04);
+  box-shadow: 0 4px 22px rgba(81, 68, 46, 0.04);
 }
 .logo,
 .logo b {
   color: var(--md-ink) !important;
 }
 nav a {
-  color: #69708f !important;
+  color: #836e4a !important;
 }
 nav a:hover,
 nav a.on {
@@ -109,15 +109,15 @@ nav a.on {
 }
 nav a.btn,
 .btn {
-  background: linear-gradient(110deg, #6655f5, #8e7bff) !important;
+  background: linear-gradient(110deg, #91680e, #ba8512) !important;
   color: white !important;
   border: 0 !important;
-  box-shadow: 0 8px 18px rgba(102, 85, 245, 0.2);
+  box-shadow: 0 8px 18px rgba(145, 104, 14, 0.2);
 }
 .btn.o {
-  background: rgba(255, 255, 255, 0.7) !important;
+  background: rgba(255, 250, 240, 0.7) !important;
   color: var(--md-primary) !important;
-  border: 1px solid #dcd8ff !important;
+  border: 1px solid #e8d5b0 !important;
   box-shadow: none;
 }
 section {
@@ -126,7 +126,7 @@ section {
 }
 .dk,
 footer {
-  background: linear-gradient(125deg, #e9eaff, #dceaff 55%, #f7eafa) !important;
+  background: linear-gradient(125deg, #f1e5ce, #efe2c9 55%, #f2e8d3) !important;
   color: var(--md-ink) !important;
   animation: none !important;
 }
@@ -149,7 +149,7 @@ footer::after {
 .hero p,
 .dk p,
 footer p {
-  color: #69708f !important;
+  color: #836e4a !important;
 }
 .sec-t {
   color: var(--md-ink) !important;
@@ -175,7 +175,7 @@ footer p {
 .panel {
   background: var(--md-card) !important;
   color: var(--md-ink) !important;
-  border: 1px solid rgba(224, 225, 245, 0.92) !important;
+  border: 1px solid rgba(236, 220, 188, 0.92) !important;
   border-radius: 20px !important;
   box-shadow: var(--md-shadow) !important;
   backdrop-filter: blur(14px);
@@ -189,25 +189,25 @@ footer p {
 .tiles .c {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.96),
-    rgba(239, 239, 255, 0.9)
+    rgba(255, 250, 240, 0.96),
+    rgba(243, 234, 215, 0.9)
   ) !important;
 }
 .tiles .c:nth-child(2n) {
-  background: linear-gradient(145deg, #f4f1ff, #eaf5ff) !important;
+  background: linear-gradient(145deg, #f5eddc, #f5edde) !important;
 }
 .tiles .c:hover,
 .pc:hover,
 a.c:hover {
-  border-color: #c9c1ff !important;
-  box-shadow: 0 16px 34px rgba(102, 85, 245, 0.13) !important;
+  border-color: #d3c7b1 !important;
+  box-shadow: 0 16px 34px rgba(145, 104, 14, 0.13) !important;
 }
 .pc {
-  background: linear-gradient(160deg, #fff, #f4f3ff) !important;
+  background: linear-gradient(160deg, #fffaf0, #f6eedf) !important;
 }
 .pc.hot {
   border: 1.5px solid var(--md-primary) !important;
-  box-shadow: 0 16px 38px rgba(102, 85, 245, 0.16) !important;
+  box-shadow: 0 16px 38px rgba(145, 104, 14, 0.16) !important;
 }
 .pc h3,
 .pc .pp {
@@ -217,54 +217,54 @@ a.c:hover {
   color: var(--md-primary) !important;
 }
 .ck {
-  color: #6e7594 !important;
+  color: #89734d !important;
 }
 .ck li::before {
   color: #42ad91 !important;
 }
 .bdg {
-  background: linear-gradient(100deg, #ffdcaa, #ffc6d9) !important;
-  color: #694b68 !important;
+  background: linear-gradient(100deg, #ffdcaa, #ded4c4) !important;
+  color: #625337 !important;
 }
 .stp span {
-  background: #fff !important;
+  background: #fffaf0 !important;
   border-color: var(--md-primary) !important;
   color: var(--md-primary) !important;
-  box-shadow: 0 5px 16px rgba(102, 85, 245, 0.12) !important;
+  box-shadow: 0 5px 16px rgba(145, 104, 14, 0.12) !important;
 }
 .stp::before {
-  border-color: #c8c2f5 !important;
+  border-color: #d3c6b0 !important;
 }
 .stp small {
   color: var(--md-muted) !important;
 }
 .chips span {
-  background: #fff !important;
-  color: #6e7594 !important;
+  background: #fffaf0 !important;
+  color: #89734d !important;
   border: 1px solid var(--md-border);
 }
 .cb {
-  background: linear-gradient(120deg, #eeeaff, #e6f4ff) !important;
+  background: linear-gradient(120deg, #f1e6d0, #f4ecdb) !important;
 }
 .il {
-  background: linear-gradient(120deg, #f6edff, #eaf5ff) !important;
+  background: linear-gradient(120deg, #f4ead7, #f5edde) !important;
 }
 th {
-  color: #6f7593 !important;
+  color: #89734d !important;
 }
 tbody tr:hover td,
 table tr:hover td {
-  background: rgba(102, 85, 245, 0.05) !important;
+  background: rgba(145, 104, 14, 0.05) !important;
 }
 #intro {
-  background: radial-gradient(circle at 50% 40%, #e8e7ff, #f7f8ff) !important;
+  background: radial-gradient(circle at 50% 40%, #efe3c9, #f8f2e7) !important;
   color: var(--md-ink) !important;
 }
 #intro * {
   color: var(--md-ink);
 }
 .mb {
-  background: rgba(255, 255, 255, 0.92) !important;
+  background: rgba(255, 250, 240, 0.92) !important;
 }
 footer {
   border-top: 1px solid var(--md-border) !important;
@@ -287,20 +287,20 @@ footer h4 {
 }
 /* Order page */
 .hd {
-  background: rgba(255, 255, 255, 0.82) !important;
+  background: rgba(255, 250, 240, 0.82) !important;
   border-bottom: 1px solid var(--md-border) !important;
 }
 .hd .lg {
   color: var(--md-ink) !important;
 }
 .hd .bk {
-  color: #737a98 !important;
+  color: #8f7850 !important;
 }
 .hero2 {
   background: linear-gradient(
     120deg,
-    rgba(235, 232, 255, 0.9),
-    rgba(231, 245, 255, 0.85)
+    rgba(240, 228, 204, 0.9),
+    rgba(245, 237, 220, 0.85)
   ) !important;
   border-bottom: 1px solid var(--md-border);
 }
@@ -321,7 +321,7 @@ label {
   max-width: 1180px !important;
 }
 .card {
-  background: rgba(255, 255, 255, 0.88) !important;
+  background: rgba(255, 250, 240, 0.88) !important;
   border: 1px solid var(--md-border) !important;
   border-radius: 20px !important;
   box-shadow: var(--md-shadow) !important;
@@ -334,21 +334,21 @@ label {
 }
 .card p,
 .card li {
-  color: #727996;
+  color: #8e7750;
 }
 button {
-  background: linear-gradient(110deg, #6655f5, #8e7bff) !important;
-  color: #fff !important;
+  background: linear-gradient(110deg, #91680e, #ba8512) !important;
+  color: #ffffff !important;
   border-radius: 13px !important;
-  box-shadow: 0 8px 18px rgba(102, 85, 245, 0.18);
+  box-shadow: 0 8px 18px rgba(145, 104, 14, 0.18);
 }
 button:hover {
-  background: linear-gradient(110deg, #5847e8, #806cff) !important;
-  box-shadow: 0 12px 24px rgba(102, 85, 245, 0.22) !important;
+  background: linear-gradient(110deg, #815c0d, #ab7a11) !important;
+  box-shadow: 0 12px 24px rgba(145, 104, 14, 0.22) !important;
 }
 .promo {
-  background: linear-gradient(120deg, #f5efff, #eaf5ff) !important;
-  border-color: #e1dcff !important;
+  background: linear-gradient(120deg, #f4ebda, #f5edde) !important;
+  border-color: #ead9b7 !important;
 }
 small,
 .ok {
@@ -358,8 +358,8 @@ small,
   color: #d75b78 !important;
 }
 .fl a {
-  background: linear-gradient(110deg, #6655f5, #8e7bff) !important;
-  color: #fff !important;
+  background: linear-gradient(110deg, #91680e, #ba8512) !important;
+  color: #ffffff !important;
 }
 footer {
   background: transparent !important;
@@ -373,7 +373,7 @@ footer {
 /* Admin dashboard */
 body:has(#ap) {
   background:
-    radial-gradient(ellipse at 90% 0%, rgba(169, 155, 255, 0.22), transparent 32%),
+    radial-gradient(ellipse at 90% 0%, rgba(211, 160, 21, 0.22), transparent 32%),
     var(--md-bg) !important;
   color: var(--md-ink) !important;
 }
@@ -386,7 +386,7 @@ body:has(#ap) .shell {
   gap: 22px !important;
 }
 body:has(#ap) .side {
-  background: rgba(255, 255, 255, 0.82) !important;
+  background: rgba(255, 250, 240, 0.82) !important;
   border: 1px solid var(--md-border) !important;
   border-radius: 22px !important;
   box-shadow: var(--md-shadow) !important;
@@ -404,12 +404,12 @@ body:has(#ap) .brand small {
   color: var(--md-muted) !important;
 }
 body:has(#ap) .side a {
-  color: #69708f !important;
+  color: #836e4a !important;
   border-radius: 11px !important;
 }
 body:has(#ap) .side a:hover,
 body:has(#ap) .side a:focus {
-  background: #f0edff !important;
+  background: #f3e9d5 !important;
   color: var(--md-primary) !important;
 }
 body:has(#ap) h1,
@@ -424,14 +424,14 @@ body:has(#ap) .m {
 }
 body:has(#ap) .panel,
 body:has(#ap) .c {
-  background: rgba(255, 255, 255, 0.9) !important;
+  background: rgba(255, 250, 240, 0.9) !important;
   border: 1px solid var(--md-border) !important;
   border-radius: 18px !important;
   box-shadow: var(--md-shadow) !important;
   color: var(--md-ink) !important;
 }
 body:has(#ap) .s {
-  background: linear-gradient(145deg, #fff, #f2f0ff) !important;
+  background: linear-gradient(145deg, #fffaf0, #f4ebda) !important;
   border: 1px solid var(--md-border) !important;
   border-left: 3px solid var(--md-primary) !important;
   border-radius: 16px !important;
@@ -440,14 +440,14 @@ body:has(#ap) .s b {
   color: var(--md-primary) !important;
 }
 body:has(#ap) button {
-  background: #f2f0ff !important;
+  background: #f4ebda !important;
   color: var(--md-primary) !important;
-  border: 1px solid #e1ddff !important;
+  border: 1px solid #ebdab9 !important;
   border-radius: 11px !important;
 }
 body:has(#ap) button.primary {
-  background: linear-gradient(110deg, #6655f5, #8e7bff) !important;
-  color: #fff !important;
+  background: linear-gradient(110deg, #91680e, #ba8512) !important;
+  color: #ffffff !important;
   border: 0 !important;
 }
 body:has(#ap) button.danger {
@@ -458,22 +458,22 @@ body:has(#ap) button.danger {
 body:has(#ap) input,
 body:has(#ap) select,
 body:has(#ap) textarea {
-  background: #fff !important;
+  background: #fffaf0 !important;
   color: var(--md-ink) !important;
   border-color: var(--md-border) !important;
 }
 body:has(#ap) select option {
-  background: #fff !important;
+  background: #fffaf0 !important;
   color: var(--md-ink) !important;
 }
 body:has(#ap) input[type="date"] {
   color-scheme: light;
 }
 body:has(#ap) .product {
-  background: #fff !important;
+  background: #fffaf0 !important;
   border: 1px solid var(--md-border) !important;
   border-radius: 15px !important;
-  box-shadow: 0 5px 18px rgba(78, 78, 145, 0.06);
+  box-shadow: 0 5px 18px rgba(99, 83, 56, 0.06);
 }
 body:has(#ap) .product img,
 body:has(#ap) .product video {
@@ -486,8 +486,8 @@ body:has(#ap) a {
   color: var(--md-primary);
 }
 body:has(#ap) #ct {
-  color: #4b5272 !important;
-  background: #f8f8ff !important;
+  color: #615137 !important;
+  background: #f8f3e7 !important;
   border: 1px solid var(--md-border) !important;
   border-radius: 12px !important;
 }

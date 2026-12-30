@@ -15,10 +15,10 @@
       align-items: flex-start;
       padding: 14px 14px 18px 16px;
       border-radius: 16px;
-      background: #fff;
-      color: #20264a;
-      border: 1px solid #e8e9f5;
-      box-shadow: 0 18px 50px rgba(32, 38, 74, 0.22);
+      background: #fffaf0;
+      color: #2e281e;
+      border: 1px solid #f0e3cb;
+      box-shadow: 0 18px 50px rgba(46, 40, 30, 0.22);
       font:
         500 14px/1.45 "Be Vietnam Pro",
         system-ui,
@@ -60,7 +60,7 @@
       display: grid;
       place-items: center;
       background: var(--fc, #22c55e);
-      color: #fff;
+      color: #ffffff;
       animation: mdf-pop 0.5s 0.15s both;
     }
     .mdf .mdf-fi svg {
@@ -81,12 +81,12 @@
       font-size: 15px;
     }
     .mdf .mdf-fm {
-      color: #5b617e;
+      color: #726040;
       margin-top: 2px;
       word-break: break-word;
     }
     .mdf .mdf-fc {
-      color: #6655f5;
+      color: #91680e;
       font-weight: 600;
       margin-top: 4px;
     }
@@ -106,12 +106,12 @@
       border: 0;
       cursor: pointer;
       text-decoration: none;
-      background: #6655f5;
-      color: #fff;
+      background: #91680e;
+      color: #ffffff;
     }
     .mdf .mdf-fa .o {
-      background: #f1efff;
-      color: #6655f5;
+      background: #f4ead8;
+      color: #91680e;
     }
     .mdf .mdf-fa a,
     .mdf .mdf-fa button {
@@ -120,23 +120,23 @@
       box-shadow: none !important;
       transform: none !important;
       border-radius: 99px !important;
-      background: #6655f5 !important;
-      color: #fff !important;
+      background: #91680e !important;
+      color: #ffffff !important;
       border: 0 !important;
       padding: 7px 13px !important;
       line-height: 1.3 !important;
     }
     .mdf .mdf-fa .o {
-      background: #f1efff !important;
-      color: #6655f5 !important;
+      background: #f4ead8 !important;
+      color: #91680e !important;
     }
     .mdf .mdf-fa a:hover,
     .mdf .mdf-fa button:hover {
-      background: #5847e8 !important;
+      background: #815c0d !important;
       box-shadow: none !important;
     }
     .mdf .mdf-fa .o:hover {
-      background: #e6e2ff !important;
+      background: #eddfc2 !important;
     }
     .mdf .mdf-fx {
       flex: none;
@@ -148,15 +148,15 @@
       box-shadow: none !important;
       transform: none !important;
       border-radius: 6px !important;
-      color: #858ba8 !important;
+      color: #a3895b !important;
       font-size: 20px;
       line-height: 1;
       cursor: pointer;
       padding: 2px 6px !important;
     }
     .mdf .mdf-fx:hover {
-      background: #f1efff !important;
-      color: #20264a !important;
+      background: #f4ead8 !important;
+      color: #2e281e !important;
       box-shadow: none !important;
     }
     .mdf .mdf-fp {
@@ -165,7 +165,7 @@
       right: 0;
       bottom: 0;
       height: 4px;
-      background: #f1efff;
+      background: #f4ead8;
     }
     .mdf .mdf-fp i {
       display: block;

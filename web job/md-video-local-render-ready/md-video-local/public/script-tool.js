@@ -52,299 +52,346 @@
 
   /* ---------- Mục tiêu: hook + 5 phân cảnh giữa ([tên, hình ảnh, lời thoại]) ---------- */
   var GOALS = {
-    brand: {
-      l: "Giới thiệu thương hiệu",
-      tag: ["thuonghieu", "gioithieu"],
-      hooks: [
-        "Bạn có biết {x} đang làm điều này khác biệt?",
-        "Đây là lý do khách quay lại {x} mỗi tuần.",
-        "30 giây để hiểu {x} là ai và làm gì.",
-        "Không phải nơi nào cũng làm được điều này như {x}…",
-      ],
-      mid: [
-        [
-          "Bối cảnh",
-          "Toàn cảnh không gian, khách đang trải nghiệm",
-          "{x} ra đời vì một lý do rất đơn giản…",
-        ],
-        [
-          "Giới thiệu",
-          "Chủ hoặc đại diện nói trực diện vào camera",
-          "Xin chào, bọn mình là {x}, chuyên giúp {aud} …",
-        ],
-        [
-          "Giá trị 1",
-          "Cận cảnh quy trình làm việc, tay thao tác",
-          "Giá trị 1: chất lượng — nêu một con số hoặc chi tiết cụ thể",
-        ],
-        [
-          "Giá trị 2",
-          "Đội ngũ làm việc, hậu trường gọn đẹp",
-          "Giá trị 2: dịch vụ tận tâm — kể một câu chuyện nhỏ",
-        ],
-        [
-          "Khoảnh khắc đỉnh",
-          "Khách hài lòng hoặc thành phẩm, quay chậm",
-          "Chữ nổi: lý do khách chọn {x}",
-        ],
-      ],
-      list: [
-        "Chuẩn bị logo/biển hiệu sạch đẹp để quay cận",
-        "Dọn gọn không gian, ánh sáng đều",
-        "Chọn người đại diện nói trước ống kính 10–15 giây",
-      ],
-    },
-    promo: {
-      l: "Quảng bá ưu đãi",
-      tag: ["khuyenmai", "uudai", "sale"],
-      hooks: [
-        "Chỉ tuần này: {offer} dành riêng cho khách của {x}!",
-        "Đừng bỏ lỡ: {offer} — số lượng có hạn.",
-        "Mình vừa tìm ra cách tiết kiệm khi dùng dịch vụ của {x}.",
-        "Còn đúng vài ngày để nhận {offer}.",
-      ],
-      mid: [
-        [
-          "Bối cảnh",
-          "Cảnh đời thường: {aud} đang cần một giải pháp",
-          "Bạn đang cần … nhưng ngại tốn kém?",
-        ],
-        [
-          "Ưu đãi",
-          "Khung ưu đãi lớn giữa màn hình, số % thật nổi",
-          "{offer} — áp dụng đến hết ngày …",
-        ],
-        [
-          "Giá trị kèm theo",
-          "Cận cảnh sản phẩm hoặc dịch vụ được tặng thêm",
-          "Còn được tặng thêm … (nêu quà hoặc combo)",
-        ],
-        [
-          "Bằng chứng",
-          "Ghép nhanh 3 khách thật đang dùng",
-          "Đã có hơn … khách trải nghiệm và hài lòng",
-        ],
-        [
-          "Hạn chót",
-          "Đồng hồ đếm ngược, hiệu ứng nhấp nháy nhẹ",
-          "Chỉ còn … suất, hết hạn ngày …",
-        ],
-      ],
-      list: [
-        "Chốt nội dung ưu đãi, hạn chót và điều kiện áp dụng",
-        "Chuẩn bị quà hoặc dịch vụ tặng kèm để quay cận",
-        "Thiết kế sẵn khung giá / số % nếu có",
-      ],
-    },
-    product: {
-      l: "Khoe sản phẩm / dịch vụ",
-      tag: ["sanpham", "dichvu"],
-      hooks: [
-        "Xem {x} làm ra kết quả này trong 30 giây!",
-        "Cận cảnh từng chi tiết ở {x} — mê không lối thoát.",
-        "Bạn sẽ không tin đây là sản phẩm của {x}.",
-        "Một ngày làm việc ở {x} trông như thế này.",
-      ],
-      mid: [
-        [
-          "Tổng quan",
-          "Quay 360° hoặc lia ngang toàn bộ sản phẩm",
-          "Giới thiệu nhanh: đây là … của {x}",
-        ],
-        ["Chi tiết 1", "Macro cận chất liệu và đường nét", "Điểm 1: chất liệu / kỹ thuật …"],
-        ["Sử dụng", "Quay tay thao tác, tua nhanh (timelapse)", "Chỉ cần … bước là xong"],
-        [
-          "Chi tiết 2",
-          "So sánh với hàng thông thường (không nêu tên ai)",
-          "Điểm khác biệt nằm ở …",
-        ],
-        [
-          "Kết quả",
-          "Thành phẩm hoàn chỉnh, ánh sáng đẹp, quay chậm",
-          "Chữ nổi: kết quả cuối cùng",
-        ],
-      ],
-      list: [
-        "Lau sạch sản phẩm, chọn nền gọn",
-        "Quay 3 cỡ cảnh: toàn cảnh, trung cảnh, macro",
-        "Quay thêm thao tác sử dụng thật",
-      ],
-    },
-    tips: {
-      l: "Chia sẻ mẹo",
-      tag: ["meohay", "kienthuc"],
-      hooks: [
-        "3 mẹo về {x} mà ít người biết",
-        "Sai lầm số 1 khi chọn {x} (ai cũng mắc)",
-        "Làm đúng 3 bước này, {aud} sẽ khác ngay.",
-        "Người trong nghề {x} bật mí: đừng làm điều này!",
-      ],
-      mid: [
-        [
-          "Vấn đề",
-          "Cảnh minh họa sai lầm phổ biến",
-          "Hầu hết mọi người đang làm sai ở chỗ …",
-        ],
-        [
-          "Mẹo 1",
-          "Một cảnh riêng, số “1” thật lớn, thao tác rõ",
-          "Mẹo 1: … (một câu, dưới 8 từ)",
-        ],
-        ["Mẹo 2", "Cảnh thứ hai, chuyển bằng cắt nhanh", "Mẹo 2: …"],
-        [
-          "Mẹo 3",
-          "Cảnh thứ ba, thêm biểu tượng hoặc hiệu ứng nhấn",
-          "Mẹo 3 (đắt giá nhất): …",
-        ],
-        ["Tổng kết", "Màn hình tóm tắt 3 mẹo dạng checklist", "Lưu lại để làm theo nhé!"],
-      ],
-      list: [
-        "Viết sẵn 3 mẹo, mỗi mẹo không quá 8 từ",
-        "Chuẩn bị đạo cụ minh họa cho từng mẹo",
-        "Quay mỗi mẹo thành một cảnh riêng",
-      ],
-    },
-    review: {
-      l: "Review & phản hồi khách hàng",
-      tag: ["review", "phanhoikhachhang"],
-      hooks: [
-        "Khách nói gì sau khi dùng {x}?",
-        "Nghe khách kể về lần đầu đến {x}.",
-        "Từng nghi ngờ… nhưng kết quả khiến chị ấy bất ngờ.",
-        "{x} qua lời kể của chính khách hàng.",
-      ],
-      mid: [
-        [
-          "Giới thiệu khách",
-          "Khách tự giới thiệu ngắn (đã xin phép)",
-          "Trước khi dùng, bạn từng lo điều gì?",
-        ],
-        [
-          "Trải nghiệm",
-          "Cảnh khách đang trải nghiệm, cười tự nhiên",
-          "Cảm nhận đầu tiên của bạn là gì?",
-        ],
-        [
-          "Kết quả",
-          "Cận cảnh kết quả, khách nhìn vào gương hoặc sản phẩm",
-          "Điều làm bạn hài lòng nhất?",
-        ],
-        [
-          "Trích dẫn",
-          "Chữ lớn trích câu hay nhất + ảnh chụp tin nhắn phản hồi",
-          "Câu nói nổi bật của khách (hiện thành chữ)",
-        ],
-        ["Khuyến nghị", "Khách nhìn thẳng camera, nền mờ", "Bạn sẽ giới thiệu {x} cho ai?"],
-      ],
-      list: [
-        "Xin phép khách bằng tin nhắn trước khi đăng",
-        "Chọn góc quay yên tĩnh, tránh tiếng ồn",
-        "Chuẩn bị 3 câu hỏi gợi mở, không dẫn đáp án",
-      ],
-    },
-    bts: {
-      l: "Hậu trường",
-      tag: ["hautruong", "behindthescenes"],
-      hooks: [
-        "Hậu trường ở {x} mà khách ít khi được thấy.",
-        "Một ngày bận rộn của đội {x}.",
-        "Chuyện gì xảy ra sau cánh cửa của {x}?",
-        "Từ nguyên liệu đến thành phẩm tại {x}.",
-      ],
-      mid: [
-        [
-          "Mở cửa",
-          "Cảnh mở cửa hoặc chuẩn bị đầu ngày, timelapse",
-          "Sáng sớm, {x} bắt đầu một ngày mới.",
-        ],
-        [
-          "Chuẩn bị",
-          "Cận cảnh dụng cụ, nguyên liệu, tay thao tác",
-          "Mọi thứ được chuẩn bị kỹ trước khi đón khách",
-        ],
-        [
-          "Con người",
-          "Đội ngũ làm việc, vài khoảnh khắc đời thường vui vẻ",
-          "Gặp những người đứng sau {x}",
-        ],
-        [
-          "Khoảnh khắc vui",
-          "Cảnh hài hước, NG, bất ngờ nhỏ",
-          "Đôi khi cũng có chút hỗn loạn!",
-        ],
-        ["Hoàn thiện", "Thành phẩm cuối ngày, ánh đèn ấm", "Và đây là thành quả của cả ngày"],
-      ],
-      list: [
-        "Quay tự nhiên, không cần dàn dựng quá nhiều",
-        "Quay thêm B-roll: tay, dụng cụ, biển hiệu",
-        "Xin phép nhân viên xuất hiện trong video",
-      ],
-    },
-    beforeafter: {
-      l: "Trước – sau",
-      tag: ["truocvasau", "beforeafter"],
-      hooks: [
-        "Trước và sau khi đến {x}: khác biệt không tưởng!",
-        "Thay đổi chỉ sau một buổi tại {x}.",
-        "Bạn đoán xem đây có phải cùng một người, cùng một nơi?",
-        "Kết quả sau … ngày dùng {x}.",
-      ],
-      mid: [
-        ["Trước", "Cảnh “trước” rõ ràng, góc máy cố định", "Đây là hiện trạng ban đầu"],
-        ["Quá trình", "Timelapse quá trình xử lý, thực hiện", "{x} bắt tay vào làm"],
-        [
-          "Chuyển cảnh",
-          "Chuyển bằng hiệu ứng vuốt hoặc che tay (match cut)",
-          "Chữ: Và kết quả là…",
-        ],
-        [
-          "Sau",
-          "Cùng góc máy với cảnh “trước”, ánh sáng đẹp",
-          "Chữ nổi: Sau khi làm tại {x}",
-        ],
-        [
-          "So sánh",
-          "Màn hình chia đôi: trước | sau",
-          "Nhìn lại sự khác biệt — bạn thấy sao?",
-        ],
-      ],
-      list: [
-        "Cố định chân máy, cùng góc và ánh sáng cho trước/sau",
-        "Quay đủ cảnh “trước” trước khi bắt đầu",
-        "Chụp thêm ảnh tĩnh làm khung so sánh",
-      ],
-    },
-    story: {
-      l: "Kể chuyện thương hiệu",
-      tag: ["cauchuyen", "storytelling"],
-      hooks: [
-        "Câu chuyện đằng sau {x} bắt đầu từ một ngày rất bình thường.",
-        "Mình suýt bỏ cuộc trước khi có {x}.",
-        "Vì sao {x} ra đời?",
-        "Một lần khách nói với {x} điều này, và mọi thứ thay đổi.",
-      ],
-      mid: [
-        ["Khởi đầu", "Ảnh hoặc video cũ, màu hoài niệm", "Ngày đầu tiên, mọi thứ chỉ có …"],
-        [
-          "Khó khăn",
-          "Cảnh trầm, nhạc chậm, cận mặt người kể",
-          "Có lúc tưởng chừng bỏ cuộc vì …",
-        ],
-        ["Bước ngoặt", "Ánh sáng sáng dần, nhịp nhạc chuyển", "Cho đến khi …"],
-        ["Hiện tại", "Cảnh {x} hôm nay, khách đông, nụ cười", "Hôm nay, {x} đã …"],
-        [
-          "Thông điệp",
-          "Người kể nhìn thẳng camera, nền mờ",
-          "Điều mình muốn nhắn gửi {aud}: …",
-        ],
-      ],
-      list: [
-        "Chuẩn bị ảnh hoặc video cũ có ý nghĩa",
-        "Viết sẵn lời kể 6–8 câu ngắn",
-        "Quay lời kể nhiều lần, chọn bản tự nhiên nhất",
-      ],
-    },
-  };
+ "brand": {
+  "l": "Giới thiệu cặp đôi",
+  "tag": [
+   "codauchure",
+   "thiepmoivideo"
+  ],
+  "hooks": [
+   "Xin giới thiệu: {x}, hai nhân vật chính của ngày vui.",
+   "Trước khi mời cưới, {x} muốn kể bạn nghe đôi điều.",
+   "Một cái tên, hai con người: {x}."
+  ],
+  "mid": [
+   [
+    "Bối cảnh",
+    "Toàn cảnh nơi hai người hay hẹn hò",
+    "Mọi chuyện của {x} bắt đầu ở đây."
+   ],
+   [
+    "Giới thiệu",
+    "Cô dâu chú rể nhìn vào máy, mỉm cười",
+    "Chào mọi người, tụi mình là {x}."
+   ],
+   [
+    "Cô dâu",
+    "Cận cảnh cô dâu, ánh sáng mềm",
+    "Anh ấy là người … (một câu thật lòng)"
+   ],
+   [
+    "Chú rể",
+    "Cận cảnh chú rể, nhìn về phía cô dâu",
+    "Cô ấy là người … (một câu thật lòng)"
+   ],
+   [
+    "Chung đôi",
+    "Hai người nắm tay, quay chậm",
+    "Chữ nổi: ngày và nơi tổ chức"
+   ]
+  ],
+  "list": [
+   "Chốt ngày, giờ, địa điểm cần hiện trong video",
+   "Chuẩn bị hai bộ trang phục đồng điệu",
+   "Mỗi người nghĩ sẵn một câu về người kia"
+  ]
+ },
+ "promo": {
+  "l": "Ưu đãi mùa cưới",
+  "tag": [
+   "uudaicuoi",
+   "muacuoi"
+  ],
+  "hooks": [
+   "Mùa cưới này, Hoaky STUDIO gửi đến hai bạn {offer}.",
+   "Đang chọn ekip quay cưới? Đừng bỏ lỡ {offer}."
+  ],
+  "mid": [
+   [
+    "Bối cảnh",
+    "Cặp đôi đang lên kế hoạch cưới",
+    "Chuẩn bị cưới có quá nhiều thứ phải lo?"
+   ],
+   [
+    "Ưu đãi",
+    "Khung ưu đãi rõ ràng giữa màn hình",
+    "{offer}, áp dụng đến ngày …"
+   ],
+   [
+    "Đi kèm",
+    "Cận cảnh sản phẩm bàn giao",
+    "Gói gồm những hạng mục …"
+   ],
+   [
+    "Tham khảo",
+    "Trích đoạn phim cưới đã thực hiện (được cho phép)",
+    "Xem thử thước phim tụi mình đã dựng"
+   ],
+   [
+    "Hạn đăng ký",
+    "Lịch đánh dấu ngày hết hạn",
+    "Nhận đến hết ngày …"
+   ]
+  ],
+  "list": [
+   "Chốt nội dung, hạn và điều kiện ưu đãi",
+   "Chỉ dùng phim đã được cặp đôi cho phép"
+  ]
+ },
+ "product": {
+  "l": "Teaser phim cưới",
+  "tag": [
+   "phimcuoi",
+   "weddingteaser"
+  ],
+  "hooks": [
+   "30 giây của ngày {x} chờ đợi bấy lâu.",
+   "Khoảnh khắc {x} nhìn thấy nhau lần đầu trong ngày cưới.",
+   "Xem trước thước phim cưới của {x}."
+  ],
+  "mid": [
+   [
+    "Chuẩn bị",
+    "Váy cưới, vest, nhẫn, hoa cưới",
+    "Sáng hôm ấy, mọi thứ đã sẵn sàng."
+   ],
+   [
+    "First look",
+    "Chú rể quay lại nhìn cô dâu",
+    "Giữ âm thanh thật, không lời bình"
+   ],
+   [
+    "Nghi lễ",
+    "Trao nhẫn, lễ gia tiên",
+    "Câu hứa của hai người"
+   ],
+   [
+    "Gia đình",
+    "Ánh mắt cha mẹ, cái ôm",
+    "Một câu chúc từ gia đình"
+   ],
+   [
+    "Tiệc vui",
+    "Nâng ly, tung hoa, cười lớn",
+    "Chữ nổi: {x}"
+   ]
+  ],
+  "list": [
+   "Lập danh sách khoảnh khắc không thể bỏ lỡ",
+   "Thu âm lời hứa bằng micro cài áo"
+  ]
+ },
+ "tips": {
+  "l": "Mẹo chuẩn bị cưới",
+  "tag": [
+   "meocuoi",
+   "chuanbicuoi"
+  ],
+  "hooks": [
+   "3 điều cô dâu chú rể hay quên trước ngày cưới.",
+   "Đừng để ngày cưới rối chỉ vì thiếu bước này."
+  ],
+  "mid": [
+   [
+    "Vấn đề",
+    "Bàn đầy giấy tờ, danh sách việc",
+    "Càng gần ngày cưới càng dễ quên."
+   ],
+   [
+    "Mẹo 1",
+    "Số “1” lớn, lịch trình",
+    "Chốt timeline sớm"
+   ],
+   [
+    "Mẹo 2",
+    "Danh sách người phụ trách",
+    "Giao việc cho người thân"
+   ],
+   [
+    "Mẹo 3",
+    "Túi đồ dự phòng",
+    "Chuẩn bị bộ cứu nguy"
+   ],
+   [
+    "Tổng kết",
+    "Checklist ba mẹo",
+    "Lưu lại để làm theo nhé!"
+   ]
+  ],
+  "list": [
+   "Viết sẵn ba mẹo ngắn",
+   "Chuẩn bị đạo cụ cho từng mẹo"
+  ]
+ },
+ "review": {
+  "l": "Cảm nhận sau ngày cưới",
+  "tag": [
+   "camnhancodau",
+   "kyniemcuoi"
+  ],
+  "hooks": [
+   "{x} nói gì khi xem lại phim cưới lần đầu?",
+   "Lần đầu xem lại, {x} đã lặng đi một lúc."
+  ],
+  "mid": [
+   [
+    "Mở máy",
+    "Cặp đôi ngồi cạnh nhau, mở phim",
+    "Hai bạn hồi hộp không?"
+   ],
+   [
+    "Phản ứng",
+    "Cận gương mặt khi xem",
+    "Giữ nguyên tiếng cười, tiếng nấc"
+   ],
+   [
+    "Kỷ niệm",
+    "Cảnh phim được nhắc đến",
+    "Bạn thích khoảnh khắc nào nhất?"
+   ],
+   [
+    "Trích lời",
+    "Chữ lớn câu nói thật của cặp đôi",
+    "Câu nói nổi bật"
+   ],
+   [
+    "Lời kết",
+    "Hai người nhìn vào máy",
+    "Muốn nhắn gì cho ngày hôm đó?"
+   ]
+  ],
+  "list": [
+   "Xin phép cặp đôi trước khi đăng",
+   "Không dựng sẵn câu trả lời"
+  ]
+ },
+ "bts": {
+  "l": "Hậu trường ngày cưới",
+  "tag": [
+   "hautruongcuoi",
+   "behindthescenes"
+  ],
+  "hooks": [
+   "Trước khi {x} bước ra, hậu trường bận rộn thế này.",
+   "Những phút chưa ai thấy trong ngày cưới của {x}."
+  ],
+  "mid": [
+   [
+    "Sáng sớm",
+    "Time-lapse nhà trai, nhà gái",
+    "Một ngày dài bắt đầu."
+   ],
+   [
+    "Trang điểm",
+    "Cận tay chuyên viên, gương mặt cô dâu",
+    "Sắp xong rồi nè"
+   ],
+   [
+    "Trang trí",
+    "Hoa, cổng cưới, bàn gia tiên",
+    "Từng chi tiết được đặt vào chỗ"
+   ],
+   [
+    "Khoảnh khắc vui",
+    "Bạn bè đùa nghịch",
+    "Không thiếu những phút cười bò"
+   ],
+   [
+    "Sẵn sàng",
+    "Cửa mở, cô dâu bước ra",
+    "Đến giờ đẹp rồi!"
+   ]
+  ],
+  "list": [
+   "Xin phép người xuất hiện trong video",
+   "Quay thêm chi tiết tay, hoa, nhẫn"
+  ]
+ },
+ "beforeafter": {
+  "l": "Trước – sau cô dâu",
+  "tag": [
+   "makeupcodau",
+   "truocvasau"
+  ],
+  "hooks": [
+   "Từ mặt mộc đến cô dâu của {x}.",
+   "Một buổi sáng, một diện mạo cô dâu."
+  ],
+  "mid": [
+   [
+    "Trước",
+    "Mặt mộc, góc máy cố định",
+    "Buổi sáng của cô dâu"
+   ],
+   [
+    "Trang điểm",
+    "Time-lapse makeup và làm tóc",
+    "Từng bước một"
+   ],
+   [
+    "Chuyển cảnh",
+    "Che ống kính bằng khăn voan",
+    "Và…"
+   ],
+   [
+    "Sau",
+    "Cùng góc máy, váy cưới hoàn chỉnh",
+    "Cô dâu đã sẵn sàng"
+   ],
+   [
+    "Chú rể",
+    "Phản ứng khi nhìn thấy",
+    "Giữ nguyên âm thanh thật"
+   ]
+  ],
+  "list": [
+   "Giữ cùng góc và ánh sáng cho trước và sau",
+   "Được cô dâu đồng ý trước khi quay mặt mộc"
+  ]
+ },
+ "story": {
+  "l": "Câu chuyện tình yêu",
+  "tag": [
+   "chuyentinhyeu",
+   "lovestory"
+  ],
+  "hooks": [
+   "Chuyện của {x} bắt đầu từ một ngày rất bình thường.",
+   "{x} đã gặp nhau như thế nào?"
+  ],
+  "mid": [
+   [
+    "Lần đầu",
+    "Ảnh cũ, địa điểm gặp nhau",
+    "Lần đầu gặp, mình nghĩ …"
+   ],
+   [
+    "Hẹn hò",
+    "Video điện thoại cũ",
+    "Những ngày đầu tiên"
+   ],
+   [
+    "Thử thách",
+    "Cảnh trầm, cận mặt người kể",
+    "Có lúc tụi mình …"
+   ],
+   [
+    "Cầu hôn",
+    "Nhẫn, cái gật đầu",
+    "Câu hỏi quan trọng nhất"
+   ],
+   [
+    "Về chung nhà",
+    "Hai người trong trang phục cưới",
+    "Điều muốn nói với nhau: …"
+   ]
+  ],
+  "list": [
+   "Chuẩn bị ảnh, video cũ",
+   "Mỗi người kể riêng rồi dựng xen kẽ"
+  ]
+ }
+};
 
   /* ---------- Phong cách ---------- */
   var STYLES = {
@@ -353,64 +400,38 @@
       hook: "Cắt nhanh, zoom bất ngờ, mặt hoặc vật thể áp sát camera",
       music: "Nhạc xu hướng nhịp nhanh 110–128 BPM, thêm hiệu ứng âm thanh hài",
       pace: "Cắt mỗi 1–2 giây, chữ pop-up, sticker vừa phải",
-      cap: [
-        "{x} vừa làm điều này và cả team “đứng hình”! Xem hết video để biết nhé.",
-        "Ai cũng hỏi: “{x} làm sao được vậy?” — Đây, bí quyết đây!",
-        "Không xem hơi phí! {x} + {offer} = đáng thử.",
-      ],
+      cap: ["{x} chính thức “chốt đơn” nhau rồi nha!", "Cưới thôi! Mời cả nhà hóng ngày vui của {x}."],
     },
     lux: {
       l: "Sang trọng, tối giản",
       hook: "Cảnh tĩnh, bố cục đối xứng, ánh sáng mềm",
       music: "Piano, lo-fi hoặc cinematic nhẹ 70–90 BPM",
       pace: "Cắt chậm 3–4 giây, chuyển cảnh mượt, tông màu trầm ấm",
-      cap: [
-        "{x} — tinh tế trong từng chi tiết.",
-        "Chất lượng nói lên tất cả. Trải nghiệm {x} hôm nay.",
-        "Một khoảnh khắc nhỏ, một chuẩn mực lớn tại {x}.",
-      ],
+      cap: ["{x}. Một lời hứa, một đời bên nhau.", "Giữ trọn khoảnh khắc, kể mãi chuyện đôi mình."],
     },
     emo: {
       l: "Cảm xúc, kể chuyện",
       hook: "Cận cảnh ánh mắt hoặc chi tiết nhỏ, nhịp chậm",
       music: "Acoustic hoặc piano cảm xúc 60–80 BPM",
       pace: "Cắt theo câu nói, chừa khoảng lặng, màu phim ấm",
-      cap: [
-        "Có những điều chỉ khi trải qua mới hiểu. Cảm ơn bạn đã đồng hành cùng {x}.",
-        "Mỗi khách hàng là một câu chuyện. Đây là câu chuyện của {x}.",
-        "Cảm ơn vì đã tin tưởng {x}. Bọn mình sẽ cố gắng hơn mỗi ngày.",
-      ],
+      cap: ["Cảm ơn vì đã đi cùng nhau đến hôm nay. {x}", "Ngày về chung một nhà của {x}."],
     },
     pro: {
       l: "Chuyên gia, đáng tin",
       hook: "Người nói nhìn thẳng camera, tiêu đề chữ rõ ràng",
       music: "Nhạc nền corporate nhẹ, âm lượng thấp để nghe rõ lời",
       pace: "Cắt 2–3 giây, chữ rõ ràng, số liệu hiển thị bằng đồ họa",
-      cap: [
-        "{x} chia sẻ: những điều cần biết trước khi chọn dịch vụ.",
-        "Làm đúng ngay từ đầu giúp bạn tiết kiệm thời gian và chi phí. Xem hướng dẫn từ {x}.",
-        "Tổng hợp kinh nghiệm thực tế từ đội ngũ {x}.",
-      ],
+      cap: ["Kinh nghiệm chuẩn bị cưới từ Hoaky STUDIO.", "Chuẩn bị kỹ để ngày cưới trọn vẹn."],
     },
     dyn: {
       l: "Năng động, dồn dập",
       hook: "Chuỗi cắt 0,3 giây, chuyển động camera mạnh",
       music: "Electronic hoặc trap 125–140 BPM, có đoạn drop",
       pace: "Cắt 0,5–1,5 giây theo beat, zoom punch-in, rung nhẹ",
-      cap: [
-        "Làm ngay hôm nay! {offer} tại {x}.",
-        "Nhanh tay — {x} đang có {offer}!",
-        "Bắt nhịp cùng {x}: gọn, nhanh, chất.",
-      ],
+      cap: ["Đếm ngược đến ngày cưới của {x}!", "{x} lên xe hoa, quẩy thôi!"],
     },
   };
-  var AUDS = {
-    young: "giới trẻ",
-    office: "dân văn phòng",
-    parent: "các bậc phụ huynh",
-    owner: "chủ doanh nghiệp nhỏ",
-    all: "khách hàng của bạn",
-  };
+  var AUDS = {"young": "bạn bè", "office": "đồng nghiệp", "parent": "gia đình hai bên", "owner": "họ hàng", "all": "khách mời"};
   var platforms = {
     TikTok: {
       r: "9:16 dọc · 1080×1920",
@@ -473,14 +494,7 @@
       list: "Chừa vùng an toàn cho chữ và thêm phụ đề cho mọi lời thoại",
     },
   };
-  var CTAS = [
-    "Nhắn Zalo ngay để nhận tư vấn miễn phí.",
-    "Lưu video này lại để dùng khi cần!",
-    "Bình luận “MUỐN” để {x} gửi chi tiết cho bạn.",
-    "Bấm theo dõi để xem thêm nội dung mới mỗi tuần.",
-    "Chia sẻ cho người bạn đang cần xem điều này.",
-    "Đặt lịch hôm nay để giữ ưu đãi.",
-  ];
+  var CTAS = ["Mời bạn đến chung vui cùng {x}!", "Gửi một lời chúc cho {x} nhé.", "Lưu video này cho ngày cưới của bạn.", "Nhắn Zalo Hoaky STUDIO để được tư vấn."];
   var BEAT_AUDIO = [
     "Âm “whoosh” + nhạc vào nhịp ngay giây đầu",
     "Giảm nhạc 30% để nghe rõ lời",
@@ -562,7 +576,7 @@
     var style = STYLES[options.style] || STYLES.fun;
     var platform = platforms[options.platform] || platforms.TikTok;
     var duration = DUR[options.dur] || DUR["30"];
-    var subject = (options.brand || "").trim() || "thương hiệu của bạn";
+    var subject = (options.brand || "").trim() || "cô dâu & chú rể";
     var offer = (options.offer || "").trim() || "ưu đãi hiện có";
     var audience = AUDS[options.aud] || AUDS.all;
     var context = {
@@ -602,7 +616,7 @@
         a: BEAT_AUDIO[i],
       };
     });
-    var tags = ["#" + slug(subject === "thương hiệu của bạn" ? goal.l : subject)]
+    var tags = ["#" + slug(subject === "cô dâu & chú rể" ? goal.l : subject)]
       .concat(
         goal.tag.map(function (t) {
           return "#" + t;

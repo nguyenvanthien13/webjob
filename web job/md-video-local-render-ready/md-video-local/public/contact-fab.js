@@ -44,11 +44,11 @@
       animation-delay: calc(var(--n) * 90ms + 200ms);
     }
     .mdc-i b {
-      background: #fff;
-      color: #20264a;
+      background: #fffaf0;
+      color: #2e281e;
       padding: 8px 12px;
       border-radius: 99px;
-      box-shadow: 0 6px 18px rgba(32, 38, 74, 0.18);
+      box-shadow: 0 6px 18px rgba(46, 40, 30, 0.18);
       opacity: 0;
       transform: translateX(10px);
       transition: 0.22s;
@@ -68,7 +68,7 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      color: #fff;
+      color: #ffffff;
       background: var(--c);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
       transition: transform 0.22s;
@@ -106,9 +106,9 @@
       cursor: pointer;
       display: grid;
       place-items: center;
-      color: #6655f5;
-      background: #fff;
-      box-shadow: 0 6px 18px rgba(32, 38, 74, 0.22);
+      color: #91680e;
+      background: #fffaf0;
+      box-shadow: 0 6px 18px rgba(46, 40, 30, 0.22);
       transition: transform 0.25s;
     }
     .mdc-t:hover {
@@ -122,8 +122,8 @@
       display: none;
     }
     .mdc.off .mdc-t {
-      background: #6655f5;
-      color: #fff;
+      background: #91680e;
+      color: #ffffff;
       width: 54px;
       height: 54px;
       animation: mdc-ping2 2.6s infinite;
@@ -147,11 +147,11 @@
     }
     @keyframes mdc-ping2 {
       0% {
-        box-shadow: 0 0 0 0 rgba(102, 85, 245, 0.5);
+        box-shadow: 0 0 0 0 rgba(145, 104, 14, 0.5);
       }
       80%,
       100% {
-        box-shadow: 0 0 0 18px rgba(102, 85, 245, 0);
+        box-shadow: 0 0 0 18px rgba(145, 104, 14, 0);
       }
     }
     @keyframes mdc-wig {
@@ -206,19 +206,19 @@
         id: "facebook",
         label: "Nhắn Facebook",
         href: safeUrl(contact.facebook),
-        c: "#1877F2",
+        c: "#1877f2",
       },
       {
         id: "messenger",
         label: "Messenger",
         href: safeUrl(contact.messenger),
-        c: "linear-gradient(135deg,#00B2FF,#A033FF 60%,#FF5280)",
+        c: "linear-gradient(135deg,#00b2ff,#a033ff 60%,#ff5280)",
       },
       {
         id: "zalo",
         label: "Chat Zalo",
         href: safeUrl(contact.zalo),
-        c: "#0068FF",
+        c: "#0068ff",
       },
       {
         id: "phone",
